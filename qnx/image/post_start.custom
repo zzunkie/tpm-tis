@@ -1,0 +1,2 @@
+# local/snippets/post_start.custom
+/system/bin/at-check.sh

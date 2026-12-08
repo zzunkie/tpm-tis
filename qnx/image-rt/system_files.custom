@@ -1,0 +1,13 @@
+# local/snippets/system_files.custom (real-time check image)
+[perms=0755] bin/ctrl-loop=local/at/ctrl-loop
+[perms=0755] bin/restart-probe=local/at/restart-probe
+[perms=0755] bin/tpm-once-check.sh=local/at/tpm-once-check.sh
+[perms=0755] bin/rt-check.sh=local/at/rt-check.sh
+[perms=0755] bin/rt-demo.sh=local/at/rt-demo.sh
+[perms=0755] bin/at-live.sh=local/at/at-live.sh
+[perms=0755] at/v2/tpm-tis=local/at/v2/tpm-tis
+[perms=0755] at/naive/libtcti_tis.so.1=local/at/naive/libtcti_tis.so.1
+[perms=0444] at/naive/tabrm.cfg=local/at/naive/tabrm.cfg
+[perms=0755] bin/tpm2_getrandom=usr/bin/tpm2_getrandom
+[perms=0755] bin/tpm2_pcrread=usr/bin/tpm2_pcrread
+[perms=0755] bin/tpm2_pcrextend=usr/bin/tpm2_pcrextend

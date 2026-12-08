@@ -1,0 +1,20 @@
+qnx-loader: measured boot shim
+qnx-loader: QNX image loaded and measured into PCR4
+qnx-loader: IFS files measured into PCR9: 0x0000000000000051
+qnx-loader: event log copied to 0x0000000010000000
+AT-QTD rollback floor from TPM: 3
+AT-SECPOL policy pushed; driver and tabrm restarted under their types
+AT-QTD mounted system image: version: 3 (0x3) 
+AT-QTD floor now 3
+AT-RESTART between-commands ok=20/20
+AT-RESTART under load: 20 driver kills, commands ok 341, failed 2; afterwards 5/5 ok
+AT-RESTART mid-command kill every 5th command: 50 commands, ok 34, failed 16; after fault injection off 5/5 ok
+AT-RESTART tabrm still running (pid   405508 )
+AT-SECPOL rogue_t denied: no rule lets it connect to tabrm_t
+AT-SECPOL attestd_t allowed
+AT-SECPOL type   405508 tabrm_t          proc/boot/tabrm                                                                  
+AT-SECPOL type  6316053 tpm_t            proc/boot/tpm-tis                                                                
+AT-SECPOL type   217102 -                system/bin/io-sock                                                               
+AT-CRED released: control service may start
+attestd: serving evidence on port 7300
+AT-READY attestd

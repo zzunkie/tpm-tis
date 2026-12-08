@@ -1,0 +1,18 @@
+{
+ "pcr4": "6528eacd7b974b392fdf3b55de9914c49a7e438fc6f9cc02854cdf7f3cbec390",
+ "pcr4_events": [
+  {
+   "what": "boot action",
+   "digest": "3d6772b4f84ed47595d72a2c4c5ffd15f5bb72c7507fe26f2aaee2c69d5633ba"
+  },
+  {
+   "what": "separator",
+   "digest": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "what": "good-ifs.bin",
+   "digest": "ae6171e235e717b5b03714330006b8068fe423f297cfd9d2944028bde129c75b"
+  }
+ ],
+ "os": []
+}

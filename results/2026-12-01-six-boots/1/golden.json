@@ -1,0 +1,458 @@
+{
+ "pcr4": "48eeb00c7ad0320f67bec9499d63ae5944cf72f8f6ad74f4b8dc1063ccecc9f5",
+ "pcr4_events": [
+  {
+   "what": "boot action",
+   "digest": "3d6772b4f84ed47595d72a2c4c5ffd15f5bb72c7507fe26f2aaee2c69d5633ba"
+  },
+  {
+   "what": "separator",
+   "digest": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "what": "qnx-loader.efi",
+   "digest": "129e82a5a16ded5e4681fb61e3188e615913a973c5a24c1fc9812e93c2df90fd"
+  },
+  {
+   "what": "ifs.bin",
+   "digest": "076b30f6be4cad66f195befa518e607564b30f0657d5ec60ec75a7d6da59136b"
+  }
+ ],
+ "os": [],
+ "ifs_files": [
+  {
+   "path": "proc/boot/procnto-smp-instr",
+   "digest": "ac7ba2d77a743fe0fa55b7d9f611b8765f5f528cfdcb6a014d8397631abdc003",
+   "line": null
+  },
+  {
+   "path": "proc/boot/at-tpm-start.sh",
+   "digest": "540009ed8405639e40226877e446e07d557448c6b5bc8377d8a0c6c39cf46120",
+   "line": 205
+  },
+  {
+   "path": "proc/boot/attestd",
+   "digest": "9a74fec59ff0c269e88a76780fd46a44eb8c996a17070c9c15337879a35622e1",
+   "line": 204
+  },
+  {
+   "path": "proc/boot/build.date",
+   "digest": "318ecc7203b235553cfcb5afb42b80b19af8348296c160e3aa1b4093e964d950",
+   "line": 147
+  },
+  {
+   "path": "proc/boot/build/data.build",
+   "digest": "3b7dcb818f569d36dd656c237377a0b39ff5829b93feb49fd50e3af1f2fb7343",
+   "line": 145
+  },
+  {
+   "path": "proc/boot/build/ifs.build",
+   "digest": "cae40d32af7dc81e5597b5728809e840dda3d3a2ff6aa3419b62e2f939daa0a9",
+   "line": 143
+  },
+  {
+   "path": "proc/boot/build/options",
+   "digest": "1639b864b5b92b491e630eb26be0fe85fc955cb0433d7b29f572f6f9c3c54c22",
+   "line": 141
+  },
+  {
+   "path": "proc/boot/build/options.inc",
+   "digest": "d2515106879e186f3b6e019dad0714b77ee68d9ef299393d41e4ece14e663f3b",
+   "line": 142
+  },
+  {
+   "path": "proc/boot/build/system.build",
+   "digest": "4adc7868be6c0d92e0f30b2e47184bf9d52dbf9e8f6b7822de520ce7d452149c",
+   "line": 144
+  },
+  {
+   "path": "proc/boot/cam-disk.so",
+   "digest": "b9d12285dde90ed31817d145bed6986ef78077999bb5058e5dd07649a83ed9ac",
+   "line": 161
+  },
+  {
+   "path": "proc/boot/devb-eide",
+   "digest": "1258bc86ec35714a4109da305840ba3001a8503c1d5fc769a786632437ef0d89",
+   "line": 92
+  },
+  {
+   "path": "proc/boot/devc-ser8250",
+   "digest": "320effa57e2753b95e6267910123b317bed5df2bb46c1b15bbfddc19a54fc8ca",
+   "line": 85
+  },
+  {
+   "path": "proc/boot/fs-dos.so",
+   "digest": "814434712fcc497eacfb861ff38bd25775ac6f4f84418b17b3c7cfc5a97fa6b6",
+   "line": 163
+  },
+  {
+   "path": "proc/boot/fs-qnx6.so",
+   "digest": "2fbf084ec530ef2da77f6e5ab0cf6c850abce685ffd9ffb666fd0ce9f91ab8dc",
+   "line": 162
+  },
+  {
+   "path": "proc/boot/fs-qtd.so",
+   "digest": "0a6a94665e8cefa1d90bc212b7075e099670784ff457eeac6695b1ca1657fd6a",
+   "line": 226
+  },
+  {
+   "path": "proc/boot/fsevmgr",
+   "digest": "c03b48e2383bbd827e0d57e3eba811b6005c73de3c83eb26d2b2df69f926a81f",
+   "line": 94
+  },
+  {
+   "path": "proc/boot/getconf",
+   "digest": "1b19f703ade12c911e9217111156ef30649063876479dd294ce3a2926308c9fc",
+   "line": 82
+  },
+  {
+   "path": "proc/boot/io-blk.so",
+   "digest": "6b77aaf54165ae9b194a04f8612e8907861d226942b13f3bc12f81add95429ec",
+   "line": 160
+  },
+  {
+   "path": "proc/boot/ksh",
+   "digest": "0c40672ebea306a8ed95ab73e249c8bdeef8de95f8e1816b80b93329133de068",
+   "line": 76
+  },
+  {
+   "path": "proc/boot/ldqnx-64.so.2",
+   "digest": "9ca5c1ba677c8356cb5f900d5e4a37664e06cd5632147bb1ef708559d1bd844b",
+   "line": 156
+  },
+  {
+   "path": "proc/boot/libc.so.6",
+   "digest": "451e3d8ceae45719a576531ef75c502a19cb590c306044b0b7b45dc9f84f63f8",
+   "line": 155
+  },
+  {
+   "path": "proc/boot/libcam.so.2",
+   "digest": "98e06256259f47163f0c8ecb1030e03e80d2a8e9679e28c274e99dd1b38b19f6",
+   "line": 159
+  },
+  {
+   "path": "proc/boot/libcrypto.so.3",
+   "digest": "45100dfb59c060de001f83743bf4b48865a0aae393ca3f9e5950acfef5546d84",
+   "line": 166
+  },
+  {
+   "path": "proc/boot/libfsnotify.so.1",
+   "digest": "9fbc3e594ebdea9418d7742c2b40c9b012994bb4c8be6fb3d2b9dfd51c0f9d25",
+   "line": 176
+  },
+  {
+   "path": "proc/boot/libgcc_s.so.1",
+   "digest": "90e6f32250336f775f14ad2bea82cb4efe23cacb5e3c3d9a72cdc549617b22b6",
+   "line": 157
+  },
+  {
+   "path": "proc/boot/libjail.so.1",
+   "digest": "ab025720a8889dda715464e5926d643b5362467b994321665810073469f1a4f6",
+   "line": 175
+  },
+  {
+   "path": "proc/boot/libjson.so.1",
+   "digest": "427b58c2d28850f12fcc43b23d905c0d776248dd7b59d7351b194000ac711688",
+   "line": 173
+  },
+  {
+   "path": "proc/boot/libm.so.3",
+   "digest": "ef84607ded939704ea1c710c33fb3261888e307af63bbff017961c51bb703aab",
+   "line": 158
+  },
+  {
+   "path": "proc/boot/libpci.so.3.0",
+   "digest": "de06acb8c0af98c49b94a19dec5144c36e0b03ab2ee2812c83162d9167e5c627",
+   "line": 172
+  },
+  {
+   "path": "proc/boot/libpci_hw_common.so.3.0",
+   "digest": "644080ead5a862c92235309048dbd040c7c77e628083b1fb9d4397d326b91bc4",
+   "line": 132
+  },
+  {
+   "path": "proc/boot/libqcrypto.so.1.0",
+   "digest": "f64a7fd4bad10e853ee2fc5eed3c5c2bd5921f67fd7d68b9373f5ead8d308063",
+   "line": 179
+  },
+  {
+   "path": "proc/boot/libqh.so.1",
+   "digest": "1a3a1e4a0686eceb87a6c7e748420c64b93762690ef4ed9fe76af3b4adc5403d",
+   "line": 181
+  },
+  {
+   "path": "proc/boot/libregex.so.1",
+   "digest": "ab56cff09656c3dc00f6aad636ccc7c4a5ef580f1bc484e1cb4c608a6c1f44af",
+   "line": 182
+  },
+  {
+   "path": "proc/boot/libsecpol.so.1",
+   "digest": "5645abbaef900b96136abd183ba1d3da2311ba199f0130f3635fe2f7c98cfe96",
+   "line": 171
+  },
+  {
+   "path": "proc/boot/libslog2.so.1",
+   "digest": "4f4c20e74276e33b5853ac6be0064bfcc4085c1161ccea4f841e25480cd5048e",
+   "line": 164
+  },
+  {
+   "path": "proc/boot/libslog2parse.so.1",
+   "digest": "e919c17bafba7b91f265756d548ca1ae3c575d2196b02b04d9f14f5b60d93de3",
+   "line": 174
+  },
+  {
+   "path": "proc/boot/libslog2shim.so.1",
+   "digest": "cf15102c46716799362ca9a45ea48b41884962a7c9919308f819e27ebf020a5f",
+   "line": 170
+  },
+  {
+   "path": "proc/boot/libsocket.so.4",
+   "digest": "f8a50891bf1fe1856dc26297753e127d6157928f88a4c79641df7ee7a0036bf0",
+   "line": 167
+  },
+  {
+   "path": "proc/boot/libtcti_tabrm.so.1",
+   "digest": "a80a75257bced47008806869c576c3435071496cd2b7d7944db359d4b54b8bd7",
+   "line": 211
+  },
+  {
+   "path": "proc/boot/libtcti_tis.so.1",
+   "digest": "ad4e43a2d4e04840b112693f7e382f53d2bc4e9bfb86baf33861840ced8c63a3",
+   "line": 203
+  },
+  {
+   "path": "proc/boot/libtss2-esys.so.1",
+   "digest": "e93bf87c2d3cd9e87a6b40f00becdf9cac38f560bd083fde8e92b148e9f47ff6",
+   "line": 213
+  },
+  {
+   "path": "proc/boot/libtss2-mu.so.1",
+   "digest": "2bd908715fac1569d6deca2010d738075426d135cc2932fa3ed8ba35d0ac019d",
+   "line": 215
+  },
+  {
+   "path": "proc/boot/libtss2-rc.so.1",
+   "digest": "f03a65915d7c0744faf43ec0cf329be2134c42698de7b8e3a2ccaf6d0c2ff9d1",
+   "line": 216
+  },
+  {
+   "path": "proc/boot/libtss2-sys.so.1",
+   "digest": "d122327af192536c52500bf506fe169757036a919205434520719eca955ae698",
+   "line": 214
+  },
+  {
+   "path": "proc/boot/libtss2-tctildr.so.1",
+   "digest": "01b085c18b26d3c3be39caa578ed12b10849e2d5890ea378fe0c390c8527f3dc",
+   "line": 217
+  },
+  {
+   "path": "proc/boot/libtss2_helper.so.1",
+   "digest": "7d55035a11744af7e13991725a5216ba56a915676b1850ad68b8bd80f1b0d05f",
+   "line": 212
+  },
+  {
+   "path": "proc/boot/libz.so.2",
+   "digest": "4211822a4bdd1d3faff8235be7b08afd815c7e95fee5d93b5a61450dba09a6db",
+   "line": 169
+  },
+  {
+   "path": "proc/boot/mount",
+   "digest": "603e2cc246e850b37b6b16efb6b9e3b145999ceb943c3dc81a4a30297b956ce6",
+   "line": 34
+  },
+  {
+   "path": "proc/boot/mount_fs.sh",
+   "digest": "63ff70d8fceb3a416c7e4c1fb0fd6f874936c390fb6a8d1a807ae4a494c8a4b3",
+   "line": 51
+  },
+  {
+   "path": "proc/boot/on",
+   "digest": "5a65494b5e294ce072caabf37718e3ff3e164227c083beacfeffae7e08763d40",
+   "line": 70
+  },
+  {
+   "path": "proc/boot/pci-server",
+   "digest": "28b9b9e2067053bb773bd70b916702aa6adb5e4cc80093f1488118aa80fe5ba6",
+   "line": 133
+  },
+  {
+   "path": "proc/boot/pci_bkwd_compat.so.3.0",
+   "digest": "196e312c47e04a7313c511597d921409776cf787810ebc0d598bd322606b8019",
+   "line": null
+  },
+  {
+   "path": "proc/boot/pci_cap-0x01.so.3.0",
+   "digest": "56a2e53f2e534941e1089a92ad7187b973fc90af268bebe52d5b77a7c054928a",
+   "line": null
+  },
+  {
+   "path": "proc/boot/pci_cap-0x05.so.3.0",
+   "digest": "be755c79ab8cc1d2c0f227e39d90e1dbaef98f0b0b9e25f900ac2f83b0acf450",
+   "line": null
+  },
+  {
+   "path": "proc/boot/pci_cap-0x10.so.3.0",
+   "digest": "0979328ba64fef75c913faf0f96a90425bc543282d92342b7d73492637d282bc",
+   "line": null
+  },
+  {
+   "path": "proc/boot/pci_cap-0x11.so.3.0",
+   "digest": "8c81ac0dcd7be3b8cb29f558c6a36aaf642ceecab02028551d81cd178c22cdc9",
+   "line": null
+  },
+  {
+   "path": "proc/boot/pci_debug2.so.3.0",
+   "digest": "bb58d3042c3006e4c6e78e947b7e5cc7b083b4354012b0c72f28713e4bda6dad",
+   "line": null
+  },
+  {
+   "path": "proc/boot/pci_hw-Intel_x86.so.3.1",
+   "digest": "c10fbb559c88b8560c450310fd582fba67cc60db90ec8a1e62deae4f01f0c73b",
+   "line": null
+  },
+  {
+   "path": "proc/boot/pci_hw.cfg",
+   "digest": "fb54db485a61dafa544af3716072516cc0366e6737554d4740752fe43ff73ef7",
+   "line": 111
+  },
+  {
+   "path": "proc/boot/pci_server.cfg",
+   "digest": "13311f5a3776b7c452ce9a7af37e6131978b640fc6628dc6e1a387e4421d3af7",
+   "line": 101
+  },
+  {
+   "path": "proc/boot/pci_slog2.so.3.0",
+   "digest": "6367568b58284c8d2a5f47175dacb3f426c2ed9301389eea44fdd2065804ab7c",
+   "line": null
+  },
+  {
+   "path": "proc/boot/pci_strings.so.3.0",
+   "digest": "9cd8db59155f30ca18b7e6a43d7e17e1430e759b7858ba79de17b0583ec1cf7d",
+   "line": null
+  },
+  {
+   "path": "proc/boot/pidin",
+   "digest": "07dd9863ad45516399b4392af291ca523b4f19cc0076354f39ff3765d1cb4af3",
+   "line": 77
+  },
+  {
+   "path": "proc/boot/qcrypto-openssl-3.so",
+   "digest": "121f39513bec1c22f1cf37b6b43946a3fda97ea83a1f05e6702af63a4657ae84",
+   "line": 180
+  },
+  {
+   "path": "proc/boot/qcrypto.conf",
+   "digest": "68c9a1b56f17eb8c1ceb07b3e46141834cacd791e5664c1268db099a205c6b24",
+   "line": 184
+  },
+  {
+   "path": "proc/boot/qtd_public_key.pem",
+   "digest": "ddbb11fe0225f161da5bda7f3d24a6c69a029493fdfae0d756ae81fc3d72d2d2",
+   "line": 225
+  },
+  {
+   "path": "proc/boot/rtc",
+   "digest": "ca49bcd6a805c7a5f57f4c0b5ab62d1a62dce4804717e1df5eeec3071dc11974",
+   "line": 35
+  },
+  {
+   "path": "proc/boot/secpol",
+   "digest": "188fefe2fff31d554a31a5a33e3bd3ace291f5b4266845b3a760b30797c9ce6e",
+   "line": 230
+  },
+  {
+   "path": "proc/boot/secpol.bin",
+   "digest": "ab563fc4f155726230fdc4f165e58b2a66b2f14c1629ff0ea324f6b87e7664ee",
+   "line": 221
+  },
+  {
+   "path": "proc/boot/secpollaunch",
+   "digest": "11097223dca831f083b94cb6c3393bce9fef03002d06ab39262f8291f52ca52d",
+   "line": 232
+  },
+  {
+   "path": "proc/boot/secpollaunch-pre_rootish_t.cfg",
+   "digest": "20a0bcf4581f6b71e5fb15e992fc6c7febda64c504c1208e48032d11c1ef3803",
+   "line": 238
+  },
+  {
+   "path": "proc/boot/secpollaunch-rootish_t.cfg",
+   "digest": "03e8d0b0a704e04bd7664da72247f4fc4510760ecb81c342d446d29864b09c13",
+   "line": 233
+  },
+  {
+   "path": "proc/boot/secpolpush",
+   "digest": "bf440a46ded0a479426f48eb4eb600a243783afbf922c40a72659bcbdf2bc7cc",
+   "line": 37
+  },
+  {
+   "path": "proc/boot/setfacl",
+   "digest": "a3ce7e96c390e3a5fd09a3ad6c14634f96212d2636aa590c0c3a9b8b16146dea",
+   "line": 75
+  },
+  {
+   "path": "proc/boot/slog2info",
+   "digest": "fc0b57fc69d7147976d9ed9ddbd44b99b252382d70e9b462d035e7e18fc2bfb3",
+   "line": 86
+  },
+  {
+   "path": "proc/boot/slogger2",
+   "digest": "7c11ff5cc8bd75902587061b03e59594d7a994afb416850573166a8f07917674",
+   "line": 93
+  },
+  {
+   "path": "proc/boot/startup-script",
+   "digest": "89719ad9328aa866ee8230545cd5bc5998489ecf1840b927096fb29989d03d0d",
+   "line": 25
+  },
+  {
+   "path": "proc/boot/startup.sh",
+   "digest": "9dee531420897ca6ebfef029621741f73757c8eed9df455fec51a6a800ab85d1",
+   "line": 42
+  },
+  {
+   "path": "proc/boot/tabrm",
+   "digest": "bd4b84d36ff1f52b8a6ac186ddbedd1491f73d74327febac39e9ab97bcf43ed0",
+   "line": 209
+  },
+  {
+   "path": "proc/boot/tabrm.cfg",
+   "digest": "88a535178cf4b3d37079d429bb2a4eb3c201e28f3ebb5ae5beb23c5f1e20f669",
+   "line": 207
+  },
+  {
+   "path": "proc/boot/tabrm_rm_mod_intel.so",
+   "digest": "e97614bd833e9a332c15752cece5924c0e5168fad9bdd941f4611df71220dd0a",
+   "line": 210
+  },
+  {
+   "path": "proc/boot/toybox",
+   "digest": "f0e831c51b9ed253157f0e7ca26444bc883aeb93c06658515e6877be69bef5fb",
+   "line": 56
+  },
+  {
+   "path": "proc/boot/tpm-sup",
+   "digest": "6a1b63cf2afa6b0f0662a256d4ecaad4c7414c22d877248d5cbbd7f4c90eee39",
+   "line": 206
+  },
+  {
+   "path": "proc/boot/tpm-tis",
+   "digest": "708b553f9f98a107d0526b2ecda45969befd03f4e259abcae85d5c2a796bcf41",
+   "line": 202
+  },
+  {
+   "path": "proc/boot/tpm-tis.conf",
+   "digest": "94b6fe42b46d5ad924425eed8aed62f768041f8284da718276fca8cf7c000dda",
+   "line": 208
+  },
+  {
+   "path": "proc/boot/umount",
+   "digest": "c7415eb703f4a70aabc5b5b324defd7aedf336d116133b6b61ec3a5384cd0baf",
+   "line": 81
+  }
+ ],
+ "buildfile": "ifs-relinked.build",
+ "pcr9": "248842c4a7551681ee3ff510c3b00f5b8bcdd75f2540c96f878c1079a9390f65",
+ "seal_pcrs": "4,9",
+ "seal_digest": "dc59183ce85918fae49b9c069d9341fecf69a7df9f6b09f0db384f10702e2227"
+}

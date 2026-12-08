@@ -1,0 +1,846 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+qnx-loader: measured boot shim
+qnx-loader: QNX image loaded and measured into PCR4
+qnx-loader: IFS files measured into PCR9: 0x000000000000005b
+qnx-loader: event log copied to 0x0000000010000000
+
+UEFI boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting policy generator
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+secpolgenerate: ignoring missing policy file /data/var/secpol/secpol.bin
+
+---> Loading security policy
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+tabrm: config: config file: /proc/boot/tabrm.cfg [config.c(288)]
+qh: slogger2 does not appear to be running.  Registration will be attempted when it is running.
+qh: Waiting for /dev/slog2
+tabrm: config: dev path: /dev/tpmrm0 [config.c(289)]
+tabrm: config: tcti module path: /proc/boot/libtcti_tis.so.1 [config.c(290)]
+tabrm: config: rm module path: /proc/boot/tabrm_rm_mod_intel.so [config.c(291)]
+tabrm: config: run as: daemon [config.c(292)]
+tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]
+tabrm: loaded rm module: name: 'intel_rm', version: '2.4.1' [cmd_handler.c(984)]
+tabrm_rm_mod_intel: config: flush_all_sessions: false [intel_rm.c(468)]
+tabrm_rm_mod_intel: config: max_transient_objects: 100 [intel_rm.c(469)]
+tabrm_rm_mod_intel: config: max_sessions: 64 [intel_rm.c(470)]
+tabrm_rm_mod_intel: config: version: 2.4.1 [intel_rm.c(471)]
+AT-QTD no rollback floor provisioned yet
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+---> Mounting file systems
+
+---> Mounting file systems
+---> Starting Networking
+secpolgenerate: dumper (pid:393230 uid:30 type:dumper_t) failed to access /dev/slog2/stderr
+secpolgenerate: dumper (pid:393230 uid:30 type:dumper_t) failed to access /dev/slog2/stdout
+---> Starting sshd
+---> Starting misc
+AT-CHECK begin
+AT-SECPOL learning mode: secpolgenerate records the rules this boot needs
+AT-CHECK getrandom
+59533d9c0cd16b4dccc2a838a966e73f
+AT-CHECK pcrread
+  sha256:
+    0 : 0x1DC5C72501E65FD8166213E3D9BE55B0ED30680F0D95AE2DD2B04038AC5AFA5E
+    1 : 0x4365E77B8F8AD427B7F48D7B2DE9021008D39C416FD2A9B0AA89BA5A8A5D4ECB
+    2 : 0x0C086A8BA21BF3CBEEE845770A92C2131A00E79A981B035CB65407E97F5A870C
+    3 : 0x3D458CFE55CC03EA1F443F1562BEEC8DF51C75E14A9FCF9A7234A13F198E7969
+    4 : 0xDF03D8306B09CE857471E3369B4F47F2830A7FE16707635BDA724249D546B916
+    5 : 0x178BAC8DFAE76181513FD9B7F21C51EB394FA9D9D76224D7FC3A4256ADE2134C
+    6 : 0x3D458CFE55CC03EA1F443F1562BEEC8DF51C75E14A9FCF9A7234A13F198E7969
+    7 : 0xB5710BF57D25623E4019027DA116821FA99F5C81E9E38B87671CC574F9281439
+AT-CHECK ek ok
+AT-CHECK ak ok
+AT-CHECK quote ok
+AT-EVIDENCE nonce 2363890140c22fffa3c33ff87d19a00eec743456
+AT-EVIDENCE ak.pem LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFTGZsS2t4Q1FvaE1sOW9ud0FXWm1BUkZaZ043YQp1cDBPZGl0SHhHZjBaeWYrQjQva1pKbFRXWDdUdmgwd1hnaVFOc3JFdlkraTVUeHg5Tnl1QjR1MzZnPT0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==
+AT-EVIDENCE quote.msg /1RDR4AYACIAC4mikc4n+jw1yub8koRseJI4VNOliZALneYDhW8VWq+MABQjY4kBQMIv/6PDP/h9GaAO7HQ0VgAAAAAAADF4AAAAAQAAAAABICQBJQASAAAAAAABAAsD/wAAACAqcx+7goGiUS6LJdLSgUvsn1ZbKAGyBRR59zbYoycCbg==
+AT-EVIDENCE quote.sig ABgACwAgBFfpSrs7pQLaCjIgudX+0gSPTm+qvAgJOVHE3XoRYEsAIAY9/j3gJmAhHqQCXVAOrhGnqcwjP0yPLpJ9tEjRihmD
+AT-EVIDENCE quote.pcrs HcXHJQHmX9gWYhPj2b5VsO0waA8Nla4t0rBAOKxa+l5DZed7j4rUJ7f0jXst6QIQCNOcQW/SqbCqibpail1OywwIaouiG/PL7uhFdwqSwhMaAOeamBsDXLZUB+l/WocMPUWM/lXMA+ofRD8VYr7sjfUcdeFKn8+acjShPxmOeWnfA9gwawnOhXRx4zabT0fygwp/4WcHY1vackJJ1Ua5FheLrI3652GBUT/Zt/IcUes5T6nZ12Ik1/w6Qlat4hNMPUWM/lXMA+ofRD8VYr7sjfUcdeFKn8+acjShPxmOeWm1cQv1fSViPkAZAn2hFoIfqZ9cgenji4dnHMV0+SgUOQ==
+AT-QTD mounted system image: version: 2 (0x2) 
+AT-QTD floor now 2
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (1)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (2)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (3)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (4)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (5)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (6)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (7)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (8)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (9)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (10)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (11)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (12)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (13)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (14)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (15)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (16)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (17)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (18)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (19)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (20)
+tcti-tis: driver had restarted before this command; resent
+AT-RESTART between-commands ok=20/20
+AT-CHECK after-restart pcrread ok
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (21)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (22)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (23)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (24)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (25)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (26)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (27)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (28)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (29)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (30)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (31)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (32)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (33)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (34)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (35)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (36)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (37)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (38)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (39)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (40)
+tcti-tis: driver had restarted before this command; resent
+AT-RESTART under load: 20 driver kills, commands ok 314, failed 1; afterwards 5/5 ok
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (41)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (42)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (43)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (44)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (45)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (46)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (47)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (48)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (49)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (50)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (51)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (52)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (53)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (54)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (55)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (56)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (57)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (58)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (59)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (60)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (61)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (62)
+tcti-tis: driver had restarted before this command; resent
+AT-ONCE driver killed between commands: 50 sent, 50 ok, 0 error; TPM counter 1 -> 51 (+50)
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (63)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (64)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (65)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (66)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (67)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (68)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (69)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (70)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (71)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (72)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (73)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+tcti-tis: reconnected to /dev/tpm0 (74)
+tcti-tis: driver had restarted before this command; resent
+AT-ONCE driver dies after taking a command, before the TPM sees it: 50 sent, 40 ok, 10 error; TPM counter 51 -> 91 (+40)
+AT-ONCE driver dies right after handing a command to the TPM: 50 sent, 40 ok, 10 error; TPM counter 91 -> 141 (+50)
+AT-RESTART after the fault tests: 5/5 ok
+AT-RESTART tabrm still running (pid   151557 )
+AT-SECPOL attestd_t allowed
+AT-SECPOL type   131076 tpmsup_t         proc/boot/tpm-sup                                                                
+AT-SECPOL type   151557 tabrm_t__run     proc/boot/tabrm                                                                  
+AT-SECPOL type  7602200 tpm_t            proc/boot/tpm-tis                                                                
+AT-SECPOL type   401423 io_sock_t__run   system/bin/io-sock                                                               
+AT-IRQ      pid tid name                                                                 
+AT-IRQ  7602200   1 proc/boot/tpm-tis            
+AT-IRQ 		1            0x5    1 ----- =NONE 
+AT-SECPOL untyped        1 -                /proc/boot/procnto-smp-instr                                                     
+AT-SECPOL untyped    69635 -                proc/boot/secpolgenerate                                                         
+AT-SECPOL untyped   188418 -                bin/sh                                                                           
+AT-SECPOL untyped   520212 -                bin/sh                                                                           
+AT-SECPOL untyped   540693 -                bin/sh                                                                           
+AT-SECPOL untyped  7823366 -                proc/boot/pidin                                                                  
+AT-SECPOL untyped  7823383 -                system/bin/awk                                                                   
+AT-SECPOL untyped  7827478 -                system/bin/sed                                                                   
+AT-CRED refused: attestd: nothing sealed at 0x81010010; staying in safe mode
+AT-EVIDENCE ak.json eyJjdXJ2ZSI6ICJQLTI1NiIsICJ4IjogIjlkOTA0YzQ4YmNjYjdlMmQyM2I4ODA5OWZiZTg5MWMwYjJjNTBiOTEwNjNkNmUxMTNjMjcyODQxNDQ4ZWM1YWYiLCAieSI6ICI0NWE3OThkM2NmMTlmODY0ZjQ0ZWQ1MjVkMGQxOTIzOWFiMTk3ODZiOGY0MmQ5NWZhNTgyNTY4OTMyNjczY2NhIn0K
+attestd: serving evidence on port 7300
+AT-READY attestd
+AT-CHECK slog
+Dec 01 13:57:23.942                   tabrm.151557                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Dec 01 13:57:23.954                   tabrm.151557                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Dec 01 13:57:23.958                   tabrm.151557                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Dec 01 13:57:23.972                   tabrm.151557                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Dec 01 13:57:23.976                   tabrm.151557                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Dec 01 13:57:23.990                   tabrm.151557                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Dec 01 13:57:23.995                   tabrm.151557                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Dec 01 13:57:24.010                   tabrm.151557                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Dec 01 13:57:24.015                   tabrm.151557                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Dec 01 13:57:24.027                   tabrm.151557                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Dec 01 13:57:24.031                   tabrm.151557                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Dec 01 13:57:24.062                   tabrm.151557                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Dec 01 13:57:24.093                   tabrm.151557                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Dec 01 13:57:24.107                   tabrm.151557                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Dec 01 13:57:24.122                   tabrm.151557                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+AT-CHECK end
+attestd: device credential sealed to the golden PCR4,9 digest at 0x81010010
+AT-POLICY begin
+# This represents a policy that should allow a system to perform all the
+# same actions as have been observed since the policy generator has been
+# running.
+
+# There have been one or more uses of secpol_resmgr_attach() that can have
+# permissions set for them in the policy. See the mount_point entries at
+# the end.
+
+# Don't want any default abilities
+type default_rules;
+allow default_rules self:ability {};
+
+type attestd_t;
+type default;
+type devb_t;
+type devb_t__run;
+type devc_pty_t;
+type devc_pty_t__run;
+type dhcpcd_t;
+type dumper_t;
+type dumper_t__run;
+type fsevmgr_t;
+type fsevmgr_t__run;
+type io_sock_t;
+type io_sock_t__run;
+type mqueue_t;
+type mqueue_t__run;
+type pci_server_t;
+type pipe_t;
+type pipe_t__run;
+type qconn_t;
+type random_t;
+type random_t__run;
+type slogger_t;
+type slogger_t__run;
+type sshd_t;
+type sshd_t__privsep;
+type tabrm_t;
+type tabrm_t__run;
+type tpm_t;
+type tpmsup_t;
+type user_root_t;
+
+ability vfs/mount-blk allow { root };
+ability vfs/pregrow allow { root };
+ability vfs/relearn allow { root };
+ability vfs/stats-clear allow { root };
+ability vfs/fs-control allow { root };
+ability network/privport allow { root };
+ability network/rawsocket allow { root };
+ability network/reuseport allow { root };
+ability network/ipsec allow { root };
+ability network/admin allow { root };
+ability network/jailroot allow { root nonroot };
+
+# === Rules for type attestd_t ============
+allow attestd_t self:ability {
+    mem_phys:268435456-268464127
+    prot_exec
+    map_fixed
+    channel_connect:tabrm_t,slogger_t,devb_t,random_t,io_sock_t
+    network/jailroot
+};
+
+# === Rules for type default ============
+allow_link default {
+    /proc/boot/libsecpol.so.1
+};
+
+# === Rules for type devb_t ============
+allow_attach devb_t {
+    mount:/
+    /dev/hd0
+    /dev/hd0.efi.0
+    /dev/hd0.qtd.1
+    /dev/hd0.qnx6.2
+    /boot
+    /dev/hd0.qtd.1-fs
+    /system
+    /data
+    /dev/hd0t185-fs
+};
+allow devb_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+};
+allow devb_t self:ability {
+    setuid:20
+    setgid:20
+    mem_lock
+    interrupt:14-15
+    io:1
+    public_channel
+    channel_connect:slogger_t,pci_server_t,fsevmgr_t
+    settypeid:devb_t__run
+};
+derive_type devb_t run devb_t__run;
+
+# === Rules for type devb_t__run ============
+allow_attach devb_t__run {
+    /boot
+    /dev/hd0.qtd.1-fs
+    /system
+    /data
+    /dev/hd0t185-fs
+};
+allow devb_t__run self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+};
+allow devb_t__run self:ability {
+    setuid:20
+    setgid:20
+};
+
+# === Rules for type devc_pty_t ============
+allow_attach devc_pty_t {
+    /dev/ttyp0
+    /dev/ptyp0
+    /dev/ttyp1
+    /dev/ptyp1
+    /dev/ttyp2
+    /dev/ptyp2
+    /dev/ttyp3
+    /dev/ptyp3
+    /dev/ttyp4
+    /dev/ptyp4
+    /dev/ttyp5
+    /dev/ptyp5
+    /dev/ttyp6
+    /dev/ptyp6
+    /dev/ttyp7
+    /dev/ptyp7
+};
+allow devc_pty_t self:ability {
+    nonroot
+    setuid:37
+    setgid:37
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t
+    settypeid:devc_pty_t__run
+};
+derive_type devc_pty_t run devc_pty_t__run;
+
+# === Rules for type dhcpcd_t ============
+allow dhcpcd_t self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,io_sock_t
+    network/privport
+    network/rawsocket
+    network/admin
+    network/jailroot
+};
+allow dhcpcd_t self:ability {
+    setuid:38
+    channel_connect:io_sock_t
+};
+
+# === Rules for type dumper_t ============
+allow_attach dumper_t {
+    dumper+:/proc/dumper
+};
+allow dumper_t self:ability {
+    nonroot
+    pathspace
+    mem_lock
+    prot_exec
+    dumper
+    map_fixed
+    public_channel
+    channel_connect:slogger_t,devb_t
+    settypeid:dumper_t__run
+};
+derive_type dumper_t run dumper_t__run;
+
+# === Rules for type fsevmgr_t ============
+allow_attach fsevmgr_t {
+    /dev/fsmgr
+    /dev/fsnotify
+};
+allow fsevmgr_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t,devb_t
+    settypeid:fsevmgr_t__run
+};
+derive_type fsevmgr_t run fsevmgr_t__run;
+
+# === Rules for type fsevmgr_t__run ============
+allow fsevmgr_t__run self:ability {
+    nonroot
+    channel_connect:devb_t
+};
+
+# === Rules for type io_sock_t ============
+allow_attach io_sock_t {
+    socket+:/dev/socket/1
+    socket+:/dev/socket/2
+    socket+:/dev/socket/28
+    socket+:/dev/socket/17
+    socket+:/dev/socket/38
+    socket+:/dev/socket/27
+    /dev/tun
+    /dev/tap
+    /dev/vmnet
+    mount:/
+    /dev/io-sock
+    /dev/bpf
+    /dev/netmap
+    /dev/pfil
+    /dev/pf
+};
+allow io_sock_t self:ability {
+    nonroot
+    getid
+    pathspace
+    rlimit:14
+    mem_phys:2164527104-2164531199
+    mem_lock
+    prot_exec
+    interrupt:256-258
+    io:0
+    map_fixed
+    public_channel
+    able_create
+    xprocess_query:33
+    channel_connect:slogger_t,pci_server_t,devb_t,random_t
+    settypeid:io_sock_t__run
+};
+derive_type io_sock_t run io_sock_t__run;
+
+# === Rules for type io_sock_t__run ============
+allow io_sock_t__run self:ability {
+    nonroot
+    getid
+    channel_connect:devb_t
+};
+
+# === Rules for type mqueue_t ============
+allow_attach mqueue_t {
+    mqueue:/
+    /dev/mqueue
+};
+allow mqueue_t self:ability {
+    nonroot
+    pathspace
+    confset:19-20,32
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:mqueue_t__run
+};
+derive_type mqueue_t run mqueue_t__run;
+
+# === Rules for type pci_server_t ============
+allow_attach pci_server_t {
+    all+:/dev/pci/server_id_1
+};
+allow pci_server_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    mem_phys:0-4095,2147483648-2147487743,2164527104-2164531199,3758096384-3758100479,4026531840-4026535935
+    mem_peer:33
+    mem_lock
+    prot_exec
+    io:0
+    map_fixed
+    public_channel
+    xprocess_query:34
+    channel_connect:slogger_t
+};
+
+# === Rules for type pipe_t ============
+allow_attach pipe_t {
+    pipe:/
+    /dev/pipe
+};
+allow pipe_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:pipe_t__run
+};
+derive_type pipe_t run pipe_t__run;
+
+# === Rules for type qconn_t ============
+allow_attach qconn_t {
+    /dev/profiler
+};
+allow qconn_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:devb_t,io_sock_t
+    xprocess_debug:29
+    xprocess_mem_read:29
+    network/jailroot
+};
+
+# === Rules for type random_t ============
+allow_attach random_t {
+    /dev/random
+    /dev/urandom
+};
+allow random_t self:ability {
+    nonroot
+    srandom
+    channel_connect:devb_t
+    settypeid:random_t__run
+};
+allow random_t self:ability {
+    setuid:22
+    setgid:22
+    pathspace
+    mem_lock
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t
+};
+derive_type random_t run random_t__run;
+
+# === Rules for type random_t__run ============
+allow random_t__run self:ability {
+    nonroot
+    srandom
+};
+
+# === Rules for type slogger_t ============
+allow_attach slogger_t {
+    /dev/slog
+    /dev/slog2/notify
+    /dev/slog2/stdout
+    /dev/slog2/stderr
+    /dev/console
+};
+allow slogger_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    xprocess_query:0,37-38,47
+    channel_connect:random_t
+    settypeid:slogger_t__run
+};
+derive_type slogger_t run slogger_t__run;
+
+# === Rules for type slogger_t__run ============
+allow slogger_t__run self:ability {
+    nonroot
+    xprocess_query:0,37-38,47
+    channel_connect:random_t
+};
+
+# === Rules for type sshd_t ============
+allow sshd_t self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    chroot:0
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,io_sock_t
+    settypeid:sshd_t__privsep,user_root_t
+    network/privport
+    network/jailroot
+};
+allow sshd_t self:ability {
+    gain_priv:setuid,setgid
+};
+derive_type sshd_t privsep sshd_t__privsep;
+
+# === Rules for type sshd_t__privsep ============
+allow sshd_t__privsep self:ability {
+    nonroot
+    setuid:15
+    setgid:15
+};
+
+# === Rules for type tabrm_t ============
+allow_attach tabrm_t {
+    /dev/tpmrm0
+};
+allow tabrm_t self:ability {
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:tpm_t,slogger_t
+    settypeid:tabrm_t__run
+};
+derive_type tabrm_t run tabrm_t__run;
+
+# === Rules for type tabrm_t__run ============
+allow tabrm_t__run self:ability {
+    channel_connect:tpm_t,slogger_t
+};
+
+# === Rules for type tpm_t ============
+allow_attach tpm_t {
+    /dev/tpm0
+};
+allow tpm_t self:ability {
+    pathspace
+    mem_phys:4275306496-4275326975
+    prot_exec
+    interrupt:5
+    map_fixed
+    public_channel
+};
+
+# === Rules for type tpmsup_t ============
+allow tpmsup_t self:ability {
+    spawn
+    prot_exec
+    map_fixed
+    settypeid:tpm_t
+};
+
+# === Rules for type user_root_t ============
+allow user_root_t self:ability {
+    nonroot
+    setuid:0
+    setgid:0
+    fork
+    channel_connect:devb_t,io_sock_t
+    network/jailroot
+};
+allow user_root_t self:ability {
+    setgid:0
+    spawn
+    prot_exec
+    pgrp
+    map_fixed
+    xprocess_query:20-22,24,29-30,33-34,37-38,43,47-48
+    channel_connect:slogger_t,devb_t,pipe_t
+};
+
+# === Mount point permission rules ============
+# These represent uses of secpol_resmgr_attach(). By using mount_point
+# rules you can set the permissions used for these mount points.
+# mount_point ... /dev/tpmrm0;
+# mount_point ... /dev/console;
+# mount_point ... /dev/pci/server_id_1;
+# mount_point ... /dev/fsmgr;
+# mount_point ... /dev/fsnotify;
+# mount_point ... /dev/random;
+# mount_point ... /dev/socket/1;
+# mount_point ... /dev/socket/2;
+# mount_point ... /dev/socket/28;
+# mount_point ... /dev/socket/17;
+# mount_point ... /dev/socket/38;
+# mount_point ... /dev/socket/27;
+# mount_point ... /dev/tun;
+# mount_point ... /dev/tap;
+# mount_point ... /dev/vmnet;
+# mount_point ... /;
+# mount_point ... /dev/io-sock/;
+# mount_point ... /dev/bpf;
+# mount_point ... /dev/netmap;
+# mount_point ... /dev/pfil;
+# mount_point ... /dev/pf;
+AT-POLICY end
+AT-POLICY errors
+# This file represents errors that have been encountered.  These errors might be
+# expected.  Alternatively, some of these rules might need to be added to the
+# security policy.
+
+2026-12-01 13:56:37 dumper (pid:393230 uid:30 type:dumper_t) failed to access /dev/slog2/stderr
+2026-12-01 13:56:37 dumper (pid:393230 uid:30 type:dumper_t) failed to access /dev/slog2/stdout
+
+AT-POLICY done
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:25
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64

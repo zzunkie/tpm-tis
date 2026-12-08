@@ -1,0 +1,20 @@
+$ docker run --rm -v "$PWD:/code:ro" qnx-at-tpmtools sh /code/tools/test-attestd.sh
+CHECK unseal with golden PCR9: ok
+CHECK persistent-handle seal/unseal: ok
+CHECK quote verifies, OS log replays: True 
+attestd: unseal refused: tpm:session(1):a policy check failed
+CHECK unseal after tamper: exit 3 (3 = refused by TPM policy)
+attestd: unseal refused: tpm:session(1):a policy check failed
+CHECK persistent-handle unseal after tamper: exit 3
+CHECK counter: defined at 1, raised to 13, request to lower to 5 leaves 13
+CHECK release 13 at floor 13: released (unsealed by release 13's signed policy (PCR9, floor <= 13))
+CHECK release 12 (older) at floor 13: refused (unseal refused: the rollback floor in the TPM (13) is above release 12 (tpm:error(2.0): policy failure in math operation or an invalid authPolicy value))
+CHECK release 14 (an update) at floor 13, no re-sealing: released (unsealed by release 14's signed policy (PCR9, floor <= 14))
+CHECK release 13 once the floor is 14: refused (unseal refused: the rollback floor in the TPM (14) is above release 13 (tpm:error(2.0): policy failure in math operation or an invalid authPolicy value))
+CHECK release 14 at floor 14: released (unsealed by release 14's signed policy (PCR9, floor <= 14))
+CHECK release 14's file edited to say version 15: refused (unseal refused: release 15's signed policy does not match the booted PCR9 values or this file's fields (tpm:parameter(1):value is out of range or is not correct for the context))
+CHECK release 14 with one signature digit changed: refused (unseal refused: release 14's policy is not signed by the release key (tpm:parameter(2):the signature is not valid))
+CHECK release 14 signed by another key: refused (unseal refused: release 14's policy is not signed by the release key (tpm:parameter(2):the signature is not valid))
+CHECK release 14 after PCR9 changes: refused (unseal refused: release 14's signed policy does not match the booted PCR9 values or this file's fields (tpm:parameter(1):value is out of range or is not correct for the context))
+CHECK floor counter's NV name as release.py computes it: same
+ALL-OK

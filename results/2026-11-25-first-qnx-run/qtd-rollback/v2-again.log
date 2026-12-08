@@ -1,0 +1,8 @@
+qnx-loader: measured boot shim
+qnx-loader: QNX image loaded and measured into PCR4
+qnx-loader: IFS files measured into PCR9: 0x000000000000004e
+qnx-loader: event log copied to 0x0000000010000000
+AT-QTD rollback floor from TPM: 2
+AT-QTD mounted system image: version: 2 (0x2) 
+AT-QTD floor now 2
+AT-CRED refused: attestd: nothing sealed at 0x81010010; staying in safe mode

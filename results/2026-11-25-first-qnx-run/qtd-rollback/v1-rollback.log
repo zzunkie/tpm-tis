@@ -1,0 +1,9 @@
+qnx-loader: measured boot shim
+qnx-loader: QNX image loaded and measured into PCR4
+qnx-loader: IFS files measured into PCR9: 0x000000000000004e
+qnx-loader: event log copied to 0x0000000010000000
+AT-QTD rollback floor from TPM: 2
+mount: Can't mount /dev/hd0.qtd.1-fs (type qtd) 
+mount: Possible reason: Invalid argument 
+AT-QTD system image refused: its version is below the TPM rollback floor
+No system file system, giving up.

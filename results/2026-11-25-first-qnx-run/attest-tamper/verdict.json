@@ -1,0 +1,9 @@
+{
+ "trusted": false,
+ "lines": [
+  "PASS quote signed by the enrolled attestation key, carries our nonce, PCR digest matches",
+  "     TPM boot counters: reset 1, restart 0",
+  "FAIL PCR4 equals the value predicted from the shipped boot images",
+  "     the booted boot image differs from the build (no event log to name it)"
+ ]
+}

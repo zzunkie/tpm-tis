@@ -1,0 +1,92 @@
+
+== 1/6  image as built: attest, then seal the device credential to the release key
+  qnx | qnx-loader: IFS files measured into PCR9: 0x0000000000000057
+  qnx | tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+  qnx | tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]
+  qnx | AT-QTD no rollback floor provisioned yet
+  qnx | AT-SECPOL system policy in force since the IFS started
+  qnx | AT-QTD mounted system image: version: 2 (0x2) 
+  qnx | AT-QTD floor now 2
+  qnx | AT-CRED refused: nothing sealed at 0x81010010; staying in safe mode
+  qnx | AT-READY attestd
+PASS quote signed by the enrolled attestation key, carries our nonce, PCR digest matches
+     TPM boot counters: reset 1, restart 0
+     PCR5 includes the two ExitBootServices events logged after the copy
+PASS firmware event log reproduces PCR0,1,2,3,4,5,6,7,9
+PASS 87 IFS files measured at boot match the build
+PASS PCR4 equals the value predicted from the shipped boot images
+VERDICT: TRUSTED
+PROVISIONED device credential sealed to the release key: each signed release policy unseals it
+ssh   | logged in as root, secpol type user_root_t
+ssh   | tpm2_getrandom via tabrm: refused: ERROR: Could not load tcti, got: "libtcti_tabrm.so.1"
+ssh   | open /dev/tpmrm0: refused: ls: /dev/tpmrm0: Operation not permitted
+ssh   | open /dev/tpm0: refused: ls: /dev/tpm0: Operation not permitted
+ssh   | ordinary commands still work: QNX 8.0.0
+
+== 2/6  same image, next boot: the TPM releases the credential under release 2's signed policy
+  qnx | qnx-loader: IFS files measured into PCR9: 0x0000000000000057
+  qnx | tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+  qnx | tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]
+  qnx | AT-QTD rollback floor from TPM: 2
+  qnx | AT-SECPOL system policy in force since the IFS started
+  qnx | AT-QTD mounted system image: version: 2 (0x2) 
+  qnx | AT-QTD floor now 2
+  qnx | AT-CRED released by release 2's signed policy (PCR4,9, floor <= 2): control service may start
+  qnx | AT-READY attestd
+PASS quote signed by the enrolled attestation key, carries our nonce, PCR digest matches
+     TPM boot counters: reset 1, restart 1
+     PCR5 includes the two ExitBootServices events logged after the copy
+PASS firmware event log reproduces PCR0,1,2,3,4,5,6,7,9
+PASS 87 IFS files measured at boot match the build
+PASS PCR4 equals the value predicted from the shipped boot images
+VERDICT: TRUSTED
+
+== 3/6  one line added to the IFS startup script
+  qnx | qnx-loader: IFS files measured into PCR9: 0x0000000000000057
+  qnx | tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+  qnx | tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]
+  qnx | AT-QTD rollback floor from TPM: 2
+  qnx | AT-SECPOL system policy in force since the IFS started
+  qnx | AT-QTD mounted system image: version: 2 (0x2) 
+  qnx | AT-QTD floor now 2
+  qnx | AT-CRED refused: release 2's signed policy does not match the booted PCR4,9 values or this file's fields (tpm:parameter(1):value is out of range or is not correct for the context); staying in safe mode
+  qnx | AT-READY attestd
+PASS quote signed by the enrolled attestation key, carries our nonce, PCR digest matches
+     TPM boot counters: reset 1, restart 2
+     PCR5 includes the two ExitBootServices events logged after the copy
+PASS firmware event log reproduces PCR0,1,2,3,4,5,6,7,9
+FAIL 87 IFS files measured at boot match the build (1 differ)
+     changed: /proc/boot/startup-script  (ifs-relinked.build:25)
+     not compared: /proc/boot/build/ifs.build  (mkifs writes the build time and options into it on every build)
+FAIL PCR4 equals the value predicted from the shipped boot images
+     changed: ifs.bin (booted image digest 2aae50372b64c354..., build 618ff17761ec3259...)
+VERDICT: NOT TRUSTED
+
+== 4/6  older system image (QTD version 1), signed with the same key
+  qnx | qnx-loader: IFS files measured into PCR9: 0x0000000000000057
+  qnx | tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+  qnx | tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]
+  qnx | AT-QTD rollback floor from TPM: 2
+  qnx | AT-QTD system image refused: its version is below the TPM rollback floor
+
+== 5/6  update to release 3 (new IFS, system image version 3); the driver dies right after the TPM starts the floor increment
+  qnx | qnx-loader: IFS files measured into PCR9: 0x0000000000000058
+  qnx | tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+  qnx | tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]
+  qnx | AT-QTD rollback floor from TPM: 2
+  qnx | AT-SECPOL system policy in force since the IFS started
+  qnx | AT-QTD mounted system image: version: 3 (0x3) 
+  qnx | AT-QTD raising the floor to 3: the updater got an error (the driver was made to die right after starting the increment in the TPM)
+  qnx | AT-QTD floor read again: 3
+  qnx | AT-QTD floor now 3
+  qnx | AT-CRED released by release 3's signed policy (PCR4,9, floor <= 3): control service may start
+
+== 6/6  release 3 again: the floor in the TPM is exactly 3
+  qnx | qnx-loader: IFS files measured into PCR9: 0x0000000000000058
+  qnx | tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+  qnx | tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]
+  qnx | AT-QTD rollback floor from TPM: 3
+  qnx | AT-SECPOL system policy in force since the IFS started
+  qnx | AT-QTD mounted system image: version: 3 (0x3) 
+  qnx | AT-QTD floor now 3
+  qnx | AT-CRED released by release 3's signed policy (PCR4,9, floor <= 3): control service may start

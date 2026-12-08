@@ -1,0 +1,20 @@
+# local/snippets/system_files.custom
+# AT: boot-time checks and a few of QNX's tpm2-tools (the TPM stack is in the IFS)
+[perms=0755] bin/ctrl-loop=local/at/ctrl-loop
+[perms=0755] bin/restart-probe=local/at/restart-probe
+[perms=0755] bin/tpm-once-check.sh=local/at/tpm-once-check.sh
+[perms=0755] bin/at-check.sh=local/at/at-check.sh
+[perms=0755] bin/tpm2_getrandom=usr/bin/tpm2_getrandom
+[perms=0755] bin/tpm2_pcrread=usr/bin/tpm2_pcrread
+[perms=0755] bin/tpm2_quote=usr/bin/tpm2_quote
+[perms=0755] bin/tpm2_createek=usr/bin/tpm2_createek
+[perms=0755] bin/tpm2_createak=usr/bin/tpm2_createak
+[perms=0755] bin/tpm2_createprimary=usr/bin/tpm2_createprimary
+[perms=0755] bin/tpm2_readpublic=usr/bin/tpm2_readpublic
+[perms=0755] bin/tpm2_flushcontext=usr/bin/tpm2_flushcontext
+[perms=0755] bin/tpm2_getcap=usr/bin/tpm2_getcap
+[perms=0755] bin/tpm2_pcrextend=usr/bin/tpm2_pcrextend
+[perms=0755] bin/tpm2_nvdefine=usr/bin/tpm2_nvdefine
+[perms=0755] bin/tpm2_nvread=usr/bin/tpm2_nvread
+[perms=0755] bin/tpm2_nvincrement=usr/bin/tpm2_nvincrement
+[perms=0755] bin/qtdctl=usr/bin/qtdctl

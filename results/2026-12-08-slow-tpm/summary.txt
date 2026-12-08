@@ -1,0 +1,7 @@
+{"case": "finish-between", "sent": 50, "ok": 50, "error": 0, "counter": "1 -> 51 (+50)", "tabrm_pids": ["28677"], "held": 50, "cancelled_while_running": 0, "dropped": 0, "cancel_ms": []}
+{"case": "finish-before", "sent": 50, "ok": 40, "error": 10, "counter": "51 -> 91 (+40)", "tabrm_pids": ["28677"], "held": 40, "cancelled_while_running": 0, "dropped": 0, "cancel_ms": []}
+{"case": "finish-after", "sent": 50, "ok": 40, "error": 10, "counter": "91 -> 141 (+50)", "tabrm_pids": ["28677"], "held": 50, "cancelled_while_running": 10, "dropped": 0, "cancel_ms": [16, 19, 19, 17, 19, 18, 21, 21, 17, 236]}
+{"case": "drop-between", "sent": 50, "ok": 50, "error": 0, "counter": "141 -> 191 (+50)", "tabrm_pids": ["28677"], "held": 50, "cancelled_while_running": 0, "dropped": 0, "cancel_ms": []}
+{"case": "drop-before", "sent": 50, "ok": 40, "error": 10, "counter": "191 -> 231 (+40)", "tabrm_pids": ["28677"], "held": 40, "cancelled_while_running": 0, "dropped": 0, "cancel_ms": []}
+{"case": "drop-after", "sent": 50, "ok": 40, "error": 10, "counter": "231 -> 271 (+40)", "tabrm_pids": ["28677"], "held": 50, "cancelled_while_running": 10, "dropped": 10, "cancel_ms": [21, 19, 18, 19, 16, 18, 18, 19, 17, 241]}
+{"case": "stall", "sent": 8, "ok": 6, "error": 2, "counter": "271 -> 278 (+7)", "tabrm_pids": ["28677"], "held": 1, "cancelled_while_running": 1, "dropped": 0, "cancel_ms": [3004]}

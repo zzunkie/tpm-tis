@@ -1,0 +1,113 @@
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tpm-tis: version=1 stopped after 29 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (1)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (2)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (3)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (4)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (5)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (6)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (7)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (8)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (9)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (10)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (11)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (12)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (13)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (14)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (15)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (16)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (17)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (18)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (19)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (20)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (21)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (22)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (23)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (24)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (25)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (26)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2
+tcti-tis: reconnected to /dev/tpm0 (27)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (28)
+tcti-tis: driver had restarted before this command; resent

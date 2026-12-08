@@ -1,0 +1,322 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+qnx-loader: measured boot shim
+qnx-loader: QNX image loaded and measured into PCR4
+qnx-loader: IFS files measured into PCR9: 0x0000000000000051
+qnx-loader: event log copied to 0x0000000010000000
+
+UEFI boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+/proc/boot/at-tpm-start.sh[11]: mkdir: cannot execute - No such file or directory
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+tabrm: config: config file: /proc/boot/tabrm.cfg [config.c(288)]
+qh: slogger2 does not appear to be running.  Registration will be attempted when it is running.
+qh: Waiting for /dev/slog2
+tabrm: config: dev path: /dev/tpmrm0 [config.c(289)]
+tabrm: config: tcti module path: /proc/boot/libtcti_tis.so.1 [config.c(290)]
+tabrm: config: rm module path: /proc/boot/tabrm_rm_mod_intel.so [config.c(291)]
+tabrm: config: run as: daemon [config.c(292)]
+tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]
+tabrm: loaded rm module: name: 'intel_rm', version: '2.4.1' [cmd_handler.c(984)]
+tabrm_rm_mod_intel: config: flush_all_sessions: false [intel_rm.c(468)]
+tabrm_rm_mod_intel: config: max_transient_objects: 100 [intel_rm.c(469)]
+tabrm_rm_mod_intel: config: max_sessions: 64 [intel_rm.c(470)]
+tabrm_rm_mod_intel: config: version: 2.4.1 [intel_rm.c(471)]
+AT-QTD rollback floor from TPM: 2
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+AT-CHECK begin
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+Startup complete
+AT-SECPOL policy pushed; driver and tabrm restarted under their types
+crw-------  1 root root 0,   1 2026-11-30 04:15 /dev/tpm0
+nr--r--r--  1 root root      0 2026-11-30 04:15 /dev/tpmrm0
+AT-CHECK getrandom
+5e325c5951bb6a84d87e2442713ea2ef
+AT-CHECK pcrread
+  sha256:
+    0 : 0x1DC5C72501E65FD8166213E3D9BE55B0ED30680F0D95AE2DD2B04038AC5AFA5E
+    1 : 0x4365E77B8F8AD427B7F48D7B2DE9021008D39C416FD2A9B0AA89BA5A8A5D4ECB
+    2 : 0x0C086A8BA21BF3CBEEE845770A92C2131A00E79A981B035CB65407E97F5A870C
+    3 : 0x3D458CFE55CC03EA1F443F1562BEEC8DF51C75E14A9FCF9A7234A13F198E7969
+    4 : 0xA376C49455131925B1382944506ACB35464BFD058D2EFD9540D35E841D62FCB2
+    5 : 0x95E5FF4A63EBDE57A553282F463B5880AB78C36EBDC249F3FF3DC895BCF05171
+    6 : 0x3D458CFE55CC03EA1F443F1562BEEC8DF51C75E14A9FCF9A7234A13F198E7969
+    7 : 0xB5710BF57D25623E4019027DA116821FA99F5C81E9E38B87671CC574F9281439
+AT-CHECK ek ok
+AT-CHECK ak ok
+AT-CHECK quote ok
+AT-QTD mounted system image: version: 2 (0x2) 
+AT-QTD floor now 2
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (1)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (2)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (3)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (4)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (5)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (6)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (7)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (8)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (9)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (10)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (11)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (12)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (13)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (14)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (15)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (16)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (17)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (18)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (19)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (20)
+tcti-tis: driver had restarted before this command; resent
+AT-RESTART between-commands ok=20/20
+AT-CHECK after-restart pcrread ok
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (21)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (22)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (23)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (24)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (25)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (26)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (27)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (28)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (29)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (30)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (31)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (32)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (33)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (34)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (35)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (36)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (37)
+tcti-tis: driver had restarted before this command; resent
+AT-RESTART under load: 20 driver kills, commands ok 102, failed 3; afterwards 5/5 ok
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (38)
+tcti-tis: driver had restarted before this command; resent
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (39)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (40)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (41)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (42)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (43)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (44)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (45)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (46)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (47)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (48)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (49)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (50)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (51)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (52)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (53)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (54)
+tcti-tis: driver died during this command; error to the caller
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (55)
+tcti-tis: driver had restarted before this command; resent
+AT-RESTART mid-command kill every 5th command: 50 commands, ok 34, failed 16; after fault injection off 5/5 ok
+AT-RESTART tabrm still running (pid   434181 )
+AT-SECPOL rogue_t denied: no rule lets it connect to tabrm_t
+AT-SECPOL attestd_t allowed
+AT-SECPOL type   434181 tabrm_t          proc/boot/tabrm                                                                  
+AT-SECPOL type  4366340 tpm_t            proc/boot/tpm-tis                                                                
+AT-SECPOL type   217102 -                system/bin/io-sock                                                               
+AT-CRED released: control service may start
+attestd: serving evidence on port 7300
+AT-READY attestd
+AT-CHECK slog
+Nov 30 04:16:08.723                   tabrm.434181                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 30 04:16:08.897                   tabrm.434181                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Nov 30 04:16:09.619                   tabrm.434181                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 30 04:16:09.767                   tabrm.434181                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Nov 30 04:16:10.454                   tabrm.434181                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 30 04:16:10.637                   tabrm.434181                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Nov 30 04:16:11.357                   tabrm.434181                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 30 04:16:11.549                   tabrm.434181                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Nov 30 04:16:12.346                   tabrm.434181                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 30 04:16:12.527                   tabrm.434181                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Nov 30 04:16:13.210                   tabrm.434181                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 30 04:16:13.360                   tabrm.434181                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Nov 30 04:16:14.078                   tabrm.434181                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 30 04:16:14.266                   tabrm.434181                 high      0  tabrm_rm_mod_intel: [<qnx-build>:142] Tss2_Tcti_Transmit failed: tcti:IO failure (RC: 0xa000a) [tcti.c(142)]
+Nov 30 04:16:15.026                   tabrm.434181                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+AT-CHECK end
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:23
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64

@@ -1,0 +1,78 @@
+{
+ "state": {
+  "tabrm": "28676",
+  "tpm-tis": "24581",
+  "counter": "1"
+ },
+ "runs": [
+  {
+   "case": "between",
+   "lines": [
+    "tabrm 28676",
+    "counter 1",
+    "increment 1: ok",
+    "increment 2: ok",
+    "increment 3: ok",
+    "increment 4: ok",
+    "kill 24581",
+    "tpm-tis 1028120",
+    "increment 5: ok",
+    "increment 6: ok",
+    "increment 7: ok",
+    "increment 8: ok",
+    "increment 9: ok",
+    "kill 1028120",
+    "tpm-tis 1224728",
+    "increment 10: ok",
+    "counter 11",
+    "tabrm 28676"
+   ]
+  },
+  {
+   "case": "before",
+   "lines": [
+    "tabrm 28676",
+    "counter 11",
+    "tpm-tis 1503256",
+    "increment 1: ok",
+    "increment 2: ok",
+    "increment 3: ok",
+    "increment 4: ok",
+    "increment 5: error",
+    "tpm-tis 1663000",
+    "increment 6: ok",
+    "increment 7: ok",
+    "increment 8: ok",
+    "increment 9: ok",
+    "increment 10: error",
+    "tpm-tis 1773592",
+    "tpm-tis 1843223",
+    "counter 19",
+    "tabrm 28676"
+   ]
+  },
+  {
+   "case": "after",
+   "lines": [
+    "tabrm 28676",
+    "counter 19",
+    "tpm-tis 2105368",
+    "increment 1: ok",
+    "increment 2: ok",
+    "increment 3: ok",
+    "increment 4: ok",
+    "increment 5: error",
+    "tpm-tis 2265112",
+    "increment 6: ok",
+    "increment 7: ok",
+    "increment 8: ok",
+    "increment 9: ok",
+    "increment 10: error",
+    "tpm-tis 2375704",
+    "tpm-tis 2445336",
+    "counter 29",
+    "tabrm 28676"
+   ]
+  }
+ ]
+}

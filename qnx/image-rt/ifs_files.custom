@@ -1,0 +1,20 @@
+# local/snippets/ifs_files.custom (aarch64 QEMU virt, real-time check image)
+# The same TPM stack as the x86_64 measured-boot image: our driver and TCTI
+# module, QNX's tabrm and TSS libraries. tpm-tis.conf gives the driver the
+# address and interrupt of the TPM on the virt machine's platform bus.
+tpm-tis=local/at/tpm-tis
+[perms=0444] tpm-tis.conf=local/at/tpm-tis.conf
+libtcti_tis.so.1=local/at/libtcti_tis.so.1
+attestd=local/at/attestd
+at-tpm-start.sh=local/at/at-tpm-start.sh
+tpm-sup=local/at/tpm-sup
+[perms=0444] tabrm.cfg=local/at/tabrm.cfg
+tabrm=sbin/tabrm
+tabrm_rm_mod_intel.so=lib/dll/tabrm_rm_mod_intel.so
+libtcti_tabrm.so.1=lib/libtcti_tabrm.so.1
+libtss2_helper.so.1=lib/libtss2_helper.so.1
+libtss2-esys.so.1=usr/lib/libtss2-esys.so.1
+libtss2-sys.so.1=usr/lib/libtss2-sys.so.1
+libtss2-mu.so.1=usr/lib/libtss2-mu.so.1
+libtss2-rc.so.1=usr/lib/libtss2-rc.so.1
+libtss2-tctildr.so.1=usr/lib/libtss2-tctildr.so.1

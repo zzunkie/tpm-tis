@@ -1,0 +1,177 @@
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (1)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (2)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (3)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (4)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (5)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (6)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (7)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (8)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (9)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (10)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (11)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (12)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (13)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (14)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (15)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (16)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (17)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (18)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (19)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (20)
+tcti-tis: driver had restarted before this command; resent
+AT-RESTART between-commands ok=20/20
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (21)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (22)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (23)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (24)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (25)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (26)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (27)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (28)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (29)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (30)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (31)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (32)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (33)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (34)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (35)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (36)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (37)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (38)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (39)
+tcti-tis: driver had restarted before this command; resent
+AT-RESTART under load: 20 driver kills, commands ok 337, failed 0; afterwards 5/5 ok
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (40)
+tcti-tis: driver had restarted before this command; resent
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (41)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (42)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (43)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (44)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (45)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (46)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (47)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (48)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (49)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (50)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (51)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (52)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (53)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (54)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (55)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (56)
+tcti-tis: driver died during this command; error to the caller
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (57)
+tcti-tis: driver had restarted before this command; resent
+AT-RESTART mid-command kill every 5th command: 50 commands, ok 34, failed 16; after fault injection off 5/5 ok
+AT-RESTART tabrm still running (pid    28676 )

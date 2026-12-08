@@ -1,0 +1,14 @@
+{
+ "trusted": false,
+ "lines": [
+  "PASS quote signed by the enrolled attestation key, carries our nonce, PCR digest matches",
+  "     TPM boot counters: reset 1, restart 0",
+  "     PCR5 includes the two ExitBootServices events logged after the copy",
+  "PASS firmware event log reproduces PCR0,1,2,3,4,5,6,7,9",
+  "FAIL 64 IFS files measured at boot match the build (1 differ)",
+  "     changed: /proc/boot/startup-script  (ifs.build:25)",
+  "     (also 2 build-metadata files, ignored)",
+  "FAIL PCR4 equals the value predicted from the shipped boot images",
+  "     changed: ifs.bin (booted image digest 82dab849e853353a..., build 13ad424f10a3a997...)"
+ ]
+}

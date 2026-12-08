@@ -1,0 +1,11 @@
+{
+ "trusted": true,
+ "lines": [
+  "PASS quote signed by the enrolled attestation key, carries our nonce, PCR digest matches",
+  "     TPM boot counters: reset 1, restart 1",
+  "     PCR5 includes the two ExitBootServices events logged after the copy",
+  "PASS firmware event log reproduces PCR0,1,2,3,4,5,6,7,9",
+  "PASS 86 IFS files measured at boot match the build",
+  "PASS PCR4 equals the value predicted from the shipped boot images"
+ ]
+}

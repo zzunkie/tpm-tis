@@ -1,0 +1,22 @@
+# local/snippets/ifs_files.custom
+# AT: TPM driver, TCTI module, QNX's TCG stack and the attestation agent live
+# in the IFS, so the loader measures them and they run before /system mounts.
+# The security policy (secpol.bin) is added by mkqnximage --policy, so it is
+# in the IFS and measured with it.
+tpm-tis=local/at/tpm-tis
+libtcti_tis.so.1=local/at/libtcti_tis.so.1
+attestd=local/at/attestd
+[perms=0444] at-release.pub=local/at/at-release.pub
+at-tpm-start.sh=local/at/at-tpm-start.sh
+tpm-sup=local/at/tpm-sup
+[perms=0444] tabrm.cfg=local/at/tabrm.cfg
+[perms=0444] tpm-tis.conf=local/at/tpm-tis.conf
+tabrm=sbin/tabrm
+tabrm_rm_mod_intel.so=lib/dll/tabrm_rm_mod_intel.so
+libtcti_tabrm.so.1=lib/libtcti_tabrm.so.1
+libtss2_helper.so.1=lib/libtss2_helper.so.1
+libtss2-esys.so.1=usr/lib/libtss2-esys.so.1
+libtss2-sys.so.1=usr/lib/libtss2-sys.so.1
+libtss2-mu.so.1=usr/lib/libtss2-mu.so.1
+libtss2-rc.so.1=usr/lib/libtss2-rc.so.1
+libtss2-tctildr.so.1=usr/lib/libtss2-tctildr.so.1

@@ -1,0 +1,12 @@
+tabrm 28676
+order -K 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 
+client 1 -K {"nv_increments_sent": 50, "ok": 40, "failed": 10, "getrandom_sent": 50, "getrandom_ok": 50, "getrandom_failed": 0, "getrandom_wrong_response": 0} counter 1 -> 51
+client 2 -K {"nv_increments_sent": 50, "ok": 40, "failed": 10, "getrandom_sent": 50, "getrandom_ok": 50, "getrandom_failed": 0, "getrandom_wrong_response": 0} counter 1 -> 51
+client 3 -K {"nv_increments_sent": 50, "ok": 40, "failed": 10, "getrandom_sent": 50, "getrandom_ok": 50, "getrandom_failed": 0, "getrandom_wrong_response": 0} counter 1 -> 51
+client 4 -K {"nv_increments_sent": 50, "ok": 40, "failed": 10, "getrandom_sent": 50, "getrandom_ok": 50, "getrandom_failed": 0, "getrandom_wrong_response": 0} counter 1 -> 51
+order -k 1 3 2 4 1 3 2 4 1 3 2 4 1 3 2 4 1 3 2 4 1 3 2 4 
+client 1 -k {"nv_increments_sent": 50, "ok": 40, "failed": 10, "getrandom_sent": 50, "getrandom_ok": 50, "getrandom_failed": 0, "getrandom_wrong_response": 0} counter 51 -> 91
+client 2 -k {"nv_increments_sent": 50, "ok": 40, "failed": 10, "getrandom_sent": 50, "getrandom_ok": 50, "getrandom_failed": 0, "getrandom_wrong_response": 0} counter 51 -> 91
+client 3 -k {"nv_increments_sent": 50, "ok": 40, "failed": 10, "getrandom_sent": 50, "getrandom_ok": 50, "getrandom_failed": 0, "getrandom_wrong_response": 0} counter 51 -> 91
+client 4 -k {"nv_increments_sent": 50, "ok": 40, "failed": 10, "getrandom_sent": 50, "getrandom_ok": 50, "getrandom_failed": 0, "getrandom_wrong_response": 0} counter 51 -> 91
+tabrm 28676

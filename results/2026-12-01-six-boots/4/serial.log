@@ -1,0 +1,48 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+qnx-loader: measured boot shim
+qnx-loader: QNX image loaded and measured into PCR4
+qnx-loader: IFS files measured into PCR9: 0x0000000000000056
+qnx-loader: event log copied to 0x0000000010000000
+
+UEFI boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Loading security policy
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+tabrm: config: config file: /proc/boot/tabrm.cfg [config.c(288)]
+qh: slogger2 does not appear to be running.  Registration will be attempted when it is running.
+qh: Waiting for /dev/slog2
+tabrm: config: dev path: /dev/tpmrm0 [config.c(289)]
+tabrm: config: tcti module path: /proc/boot/libtcti_tis.so.1 [config.c(290)]
+tabrm: config: rm module path: /proc/boot/tabrm_rm_mod_intel.so [config.c(291)]
+tabrm: config: run as: daemon [config.c(292)]
+tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]
+tabrm: loaded rm module: name: 'intel_rm', version: '2.4.1' [cmd_handler.c(984)]
+tabrm_rm_mod_intel: config: flush_all_sessions: false [intel_rm.c(468)]
+tabrm_rm_mod_intel: config: max_transient_objects: 100 [intel_rm.c(469)]
+tabrm_rm_mod_intel: config: max_sessions: 64 [intel_rm.c(470)]
+tabrm_rm_mod_intel: config: version: 2.4.1 [intel_rm.c(471)]
+AT-QTD rollback floor from TPM: 2
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+mount: Can't mount /dev/hd0.qtd.1-fs (type qtd) 
+mount: Possible reason: Invalid argument 
+AT-QTD system image refused: its version is below the TPM rollback floor
+check_magic: /proc/boot/mount_fs.sh[49]: [: "h: unexpected operator/operand
+check_magic: /proc/boot/mount_fs.sh[49]: [: ÿºÿ±: unexpected operator/operand
+Don't recognise the filesystem
+/proc/boot/mount_fs.sh[54]: /system/bin/cleanup_tmp: cannot execute - No such file or directory
+No system file system, giving up.
+Startup complete
+Unable to start "uname" (2)

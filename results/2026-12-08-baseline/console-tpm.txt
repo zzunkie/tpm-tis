@@ -1,0 +1,105 @@
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tpm-sup: tpm-tis 24580 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (1)
+tcti-tis: driver had restarted before this command; resent
+tpm-sup: tpm-tis 946202 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (2)
+tcti-tis: driver died during this command; error to the caller
+tpm-sup: tpm-tis 1105945 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (3)
+tcti-tis: driver died during this command; error to the caller
+tpm-sup: tpm-tis 1216536 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (4)
+tcti-tis: driver died during this command; error to the caller
+tpm-sup: tpm-tis 1327128 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (5)
+tcti-tis: driver died during this command; error to the caller
+tpm-sup: tpm-tis 1437720 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (6)
+tcti-tis: driver died during this command; error to the caller
+tpm-sup: tpm-tis 1556504 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (7)
+tcti-tis: driver died during this command; error to the caller
+tpm-sup: tpm-tis 1675288 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (8)
+tcti-tis: driver died during this command; error to the caller
+tpm-sup: tpm-tis 1785880 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (9)
+tcti-tis: driver died during this command; error to the caller
+tpm-sup: tpm-tis 1896472 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (10)
+tcti-tis: driver died during this command; error to the caller
+tpm-sup: tpm-tis 2007064 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (11)
+tcti-tis: driver died during this command; error to the caller
+tpm-sup: tpm-tis 2117656 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (12)
+tcti-tis: driver had restarted before this command; resent
+tpm-sup: tpm-tis 2187289 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (1)
+tcti-tis: driver had restarted before this command; resent
+tpm-sup: tpm-tis 2519066 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (2)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 2678810 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (3)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 2748442 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (4)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 2818074 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (5)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 2887706 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (6)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 2957338 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (7)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 3026970 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (8)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 3096602 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (9)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 3166233 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (10)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 3235865 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (11)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 3305497 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (12)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 3375129 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (13)
+tcti-tis: test build resends after any lost connection; resent
+tpm-sup: tpm-tis 3444761 ended by signal 9
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1
+tcti-tis: reconnected to /dev/tpm0 (14)
+tcti-tis: driver had restarted before this command; resent

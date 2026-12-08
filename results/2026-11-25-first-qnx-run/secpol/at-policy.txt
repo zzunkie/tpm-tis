@@ -1,0 +1,27 @@
+# AT security policy (QNX secpol language). Only the four AT process types are
+# typed; everything else in this image keeps running untyped as before.
+type tpm_t;      # tpm-tis driver: the only process that maps the TPM registers
+type tabrm_t;    # QNX's TPM access broker and resource manager
+type attestd_t;  # attestation agent: the only intended TPM client
+type rogue_t;    # stands in for a compromised application
+
+# Untyped processes (the rest of this image) keep the privileges and path
+# registrations they had without a policy.
+type default;
+allow default self:ability { default_priv };
+allow_attach default /...;
+
+# The driver maps the TIS register window and registers /dev/tpm0.
+allow tpm_t self:ability { mem_phys:0xfed40000-0xfed44fff pathspace };
+allow_attach tpm_t /dev/tpm0;
+
+# tabrm may talk to the driver and registers /dev/tpmrm0.
+allow tabrm_t tpm_t:channel connect;
+allow tabrm_t self:ability { pathspace };
+allow_attach tabrm_t /dev/tpmrm0;
+
+# attestd may talk to tabrm and read the event log copy the UEFI loader left.
+allow attestd_t tabrm_t:channel connect;
+allow attestd_t self:ability { mem_phys:0x10000000-0x1003ffff };
+
+# rogue_t has no rule for tabrm_t or tpm_t, so it cannot reach the TPM.

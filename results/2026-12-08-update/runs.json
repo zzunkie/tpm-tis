@@ -1,0 +1,305 @@
+{
+ "hold_ms": 1500,
+ "stall_ms": 10000,
+ "count": 50,
+ "runs": [
+  {
+   "case": "state",
+   "lines": [
+    [
+     0,
+     "tabrm 28676"
+    ],
+    [
+     0,
+     "tpm-tis 24581"
+    ],
+    [
+     0,
+     "counter 1"
+    ]
+   ]
+  },
+  {
+   "case": "update-1",
+   "cmd": "at-live.sh update 200 2 1",
+   "plan": {
+    "cc": [
+     308
+    ],
+    "mode": "finish",
+    "hold_ms": 300
+   },
+   "lines": [
+    [
+     0.04,
+     "tabrm 28676"
+    ],
+    [
+     0.37,
+     "tpm-tis 24581 /proc/boot/tpm-tis"
+    ],
+    [
+     2.71,
+     "update 1: tpm-tis 24581 -> 1097733 /system/at/v2/tpm-tis"
+    ],
+    [
+     4.83,
+     "update 2: tpm-tis 1097733 -> 1241093 /proc/boot/tpm-tis"
+    ],
+    [
+     6.96,
+     "update 3: tpm-tis 1241093 -> 1363973 /system/at/v2/tpm-tis"
+    ],
+    [
+     9.2,
+     "update 4: tpm-tis 1363973 -> 1515525 /proc/boot/tpm-tis"
+    ],
+    [
+     11.32,
+     "update 5: tpm-tis 1515525 -> 1646622 /system/at/v2/tpm-tis"
+    ],
+    [
+     13.55,
+     "update 6: tpm-tis 1646622 -> 1789979 /proc/boot/tpm-tis"
+    ],
+    [
+     15.68,
+     "update 7: tpm-tis 1789979 -> 1921051 /system/at/v2/tpm-tis"
+    ],
+    [
+     17.91,
+     "update 8: tpm-tis 1921051 -> 2064411 /proc/boot/tpm-tis"
+    ],
+    [
+     20.03,
+     "update 9: tpm-tis 2064411 -> 2191387 /system/at/v2/tpm-tis"
+    ],
+    [
+     22.27,
+     "update 10: tpm-tis 2191387 -> 2338843 /proc/boot/tpm-tis"
+    ],
+    [
+     24.39,
+     "update 11: tpm-tis 2338843 -> 2474011 /system/at/v2/tpm-tis"
+    ],
+    [
+     26.63,
+     "update 12: tpm-tis 2474011 -> 2613275 /proc/boot/tpm-tis"
+    ],
+    [
+     28.76,
+     "update 13: tpm-tis 2613275 -> 2740251 /system/at/v2/tpm-tis"
+    ],
+    [
+     31.0,
+     "update 14: tpm-tis 2740251 -> 2887707 /proc/boot/tpm-tis"
+    ],
+    [
+     33.12,
+     "update 15: tpm-tis 2887707 -> 3022875 /system/at/v2/tpm-tis"
+    ],
+    [
+     35.35,
+     "update 16: tpm-tis 3022875 -> 3162139 /proc/boot/tpm-tis"
+    ],
+    [
+     37.47,
+     "update 17: tpm-tis 3162139 -> 3285019 /system/at/v2/tpm-tis"
+    ],
+    [
+     39.72,
+     "update 18: tpm-tis 3285019 -> 3436571 /proc/boot/tpm-tis"
+    ],
+    [
+     41.96,
+     "update 19: tpm-tis 3436571 -> 3571739 /system/at/v2/tpm-tis"
+    ],
+    [
+     44.09,
+     "update 20: tpm-tis 3571739 -> 3711003 /proc/boot/tpm-tis"
+    ],
+    [
+     46.22,
+     "update 21: tpm-tis 3711003 -> 3837979 /system/at/v2/tpm-tis"
+    ],
+    [
+     48.46,
+     "update 22: tpm-tis 3837979 -> 3985435 /proc/boot/tpm-tis"
+    ],
+    [
+     50.69,
+     "update 23: tpm-tis 3985435 -> 4120603 /system/at/v2/tpm-tis"
+    ],
+    [
+     52.82,
+     "update 24: tpm-tis 4120603 -> 4259867 /proc/boot/tpm-tis"
+    ],
+    [
+     54.94,
+     "update 25: tpm-tis 4259867 -> 4382747 /system/at/v2/tpm-tis"
+    ],
+    [
+     57.19,
+     "update 26: tpm-tis 4382747 -> 4534299 /proc/boot/tpm-tis"
+    ],
+    [
+     59.43,
+     "update 27: tpm-tis 4534299 -> 4669467 /system/at/v2/tpm-tis"
+    ],
+    [
+     61.56,
+     "update 28: tpm-tis 4669467 -> 4808731 /proc/boot/tpm-tis"
+    ],
+    [
+     63.57,
+     "increments ok 200 error 0"
+    ],
+    [
+     63.57,
+     "client 1 {\"nv_increments_sent\": 200, \"ok\": 200, \"failed\": 0, \"getrandom_sent\": 200, \"getrandom_ok\": 200, \"getrandom_failed\": 0, \"getrandom_wrong_response\": 0} counter 1 -> 201"
+    ],
+    [
+     63.57,
+     "tabrm 28676"
+    ]
+   ],
+   "console": [
+    "tpm-tis: version=1 stopped after 29 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (1)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (2)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (3)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (4)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (5)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (6)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (7)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (8)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (9)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (10)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (11)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (12)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (13)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (14)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (15)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (16)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (17)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (18)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (19)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (20)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (21)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (22)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (23)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (24)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (25)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (26)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=1 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 polling version=2",
+    "tcti-tis: reconnected to /dev/tpm0 (27)",
+    "tcti-tis: driver had restarted before this command; resent",
+    "tpm-tis: version=2 stopped after 14 commands, 1 sent back; SIGTERM came while the TPM ran the last one",
+    "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144 version=1",
+    "tcti-tis: reconnected to /dev/tpm0 (28)",
+    "tcti-tis: driver had restarted before this command; resent"
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "case": "update-1",
+   "sent": 200,
+   "ok": 200,
+   "error": 0,
+   "updates": 28,
+   "clients": [
+    "client 1 {\"nv_increments_sent\": 200, \"ok\": 200, \"failed\": 0, \"getrandom_sent\": 200, \"getrandom_ok\": 200, \"getrandom_failed\": 0, \"getrandom_wrong_response\": 0} counter 1 -> 201"
+   ],
+   "tabrm_pids": [
+    "28676"
+   ],
+   "held": 201,
+   "cancelled_while_running": 0,
+   "sent_back": 28,
+   "resent": 28,
+   "stops": 28,
+   "term_in_cmd": 28,
+   "error_to_caller": 0
+  }
+ ]
+}

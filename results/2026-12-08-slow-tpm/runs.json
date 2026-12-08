@@ -1,0 +1,1944 @@
+{
+ "hold_ms": 1500,
+ "stall_ms": 10000,
+ "count": 50,
+ "runs": [
+  {
+   "case": "state",
+   "lines": [
+    [
+     0,
+     "tabrm 28677"
+    ],
+    [
+     0,
+     "tpm-tis 24580"
+    ],
+    [
+     0,
+     "counter 1"
+    ]
+   ]
+  },
+  {
+   "case": "finish-between",
+   "cmd": "at-live.sh between 50",
+   "plan": {
+    "cc": [
+     308
+    ],
+    "mode": "finish",
+    "hold_ms": 1500
+   },
+   "lines": [
+    [
+     0.05,
+     "tabrm 28677"
+    ],
+    [
+     0.06,
+     "counter 1"
+    ],
+    [
+     1.56,
+     "increment 1: ok"
+    ],
+    [
+     3.07,
+     "increment 2: ok"
+    ],
+    [
+     4.58,
+     "increment 3: ok"
+    ],
+    [
+     6.09,
+     "increment 4: ok"
+    ],
+    [
+     6.09,
+     "kill 24580"
+    ],
+    [
+     6.31,
+     "tpm-tis 1011736"
+    ],
+    [
+     7.81,
+     "increment 5: ok"
+    ],
+    [
+     9.32,
+     "increment 6: ok"
+    ],
+    [
+     10.83,
+     "increment 7: ok"
+    ],
+    [
+     12.34,
+     "increment 8: ok"
+    ],
+    [
+     13.84,
+     "increment 9: ok"
+    ],
+    [
+     13.85,
+     "kill 1011736"
+    ],
+    [
+     14.07,
+     "tpm-tis 1208324"
+    ],
+    [
+     15.57,
+     "increment 10: ok"
+    ],
+    [
+     17.08,
+     "increment 11: ok"
+    ],
+    [
+     18.58,
+     "increment 12: ok"
+    ],
+    [
+     20.09,
+     "increment 13: ok"
+    ],
+    [
+     21.6,
+     "increment 14: ok"
+    ],
+    [
+     21.6,
+     "kill 1208324"
+    ],
+    [
+     21.83,
+     "tpm-tis 1404932"
+    ],
+    [
+     23.34,
+     "increment 15: ok"
+    ],
+    [
+     24.84,
+     "increment 16: ok"
+    ],
+    [
+     26.35,
+     "increment 17: ok"
+    ],
+    [
+     27.85,
+     "increment 18: ok"
+    ],
+    [
+     29.36,
+     "increment 19: ok"
+    ],
+    [
+     29.37,
+     "kill 1404932"
+    ],
+    [
+     29.59,
+     "tpm-tis 1601560"
+    ],
+    [
+     31.09,
+     "increment 20: ok"
+    ],
+    [
+     32.6,
+     "increment 21: ok"
+    ],
+    [
+     34.1,
+     "increment 22: ok"
+    ],
+    [
+     35.61,
+     "increment 23: ok"
+    ],
+    [
+     37.12,
+     "increment 24: ok"
+    ],
+    [
+     37.12,
+     "kill 1601560"
+    ],
+    [
+     37.34,
+     "tpm-tis 1798148"
+    ],
+    [
+     38.84,
+     "increment 25: ok"
+    ],
+    [
+     40.35,
+     "increment 26: ok"
+    ],
+    [
+     41.86,
+     "increment 27: ok"
+    ],
+    [
+     43.37,
+     "increment 28: ok"
+    ],
+    [
+     44.88,
+     "increment 29: ok"
+    ],
+    [
+     44.88,
+     "kill 1798148"
+    ],
+    [
+     45.1,
+     "tpm-tis 1994756"
+    ],
+    [
+     46.61,
+     "increment 30: ok"
+    ],
+    [
+     48.12,
+     "increment 31: ok"
+    ],
+    [
+     49.62,
+     "increment 32: ok"
+    ],
+    [
+     51.13,
+     "increment 33: ok"
+    ],
+    [
+     52.64,
+     "increment 34: ok"
+    ],
+    [
+     52.64,
+     "kill 1994756"
+    ],
+    [
+     52.86,
+     "tpm-tis 2191364"
+    ],
+    [
+     54.37,
+     "increment 35: ok"
+    ],
+    [
+     55.88,
+     "increment 36: ok"
+    ],
+    [
+     57.38,
+     "increment 37: ok"
+    ],
+    [
+     58.89,
+     "increment 38: ok"
+    ],
+    [
+     60.39,
+     "increment 39: ok"
+    ],
+    [
+     60.4,
+     "kill 2191364"
+    ],
+    [
+     60.62,
+     "tpm-tis 2387972"
+    ],
+    [
+     62.12,
+     "increment 40: ok"
+    ],
+    [
+     63.63,
+     "increment 41: ok"
+    ],
+    [
+     65.13,
+     "increment 42: ok"
+    ],
+    [
+     66.64,
+     "increment 43: ok"
+    ],
+    [
+     68.15,
+     "increment 44: ok"
+    ],
+    [
+     68.15,
+     "kill 2387972"
+    ],
+    [
+     68.38,
+     "tpm-tis 2584580"
+    ],
+    [
+     69.88,
+     "increment 45: ok"
+    ],
+    [
+     71.39,
+     "increment 46: ok"
+    ],
+    [
+     72.89,
+     "increment 47: ok"
+    ],
+    [
+     74.4,
+     "increment 48: ok"
+    ],
+    [
+     75.9,
+     "increment 49: ok"
+    ],
+    [
+     75.91,
+     "kill 2584580"
+    ],
+    [
+     76.13,
+     "tpm-tis 2781208"
+    ],
+    [
+     77.64,
+     "increment 50: ok"
+    ],
+    [
+     77.64,
+     "counter 51"
+    ],
+    [
+     77.64,
+     "tabrm 28677"
+    ]
+   ]
+  },
+  {
+   "case": "finish-before",
+   "cmd": "at-live.sh before 50",
+   "plan": {
+    "cc": [
+     308
+    ],
+    "mode": "finish",
+    "hold_ms": 1500
+   },
+   "lines": [
+    [
+     0.05,
+     "tabrm 28677"
+    ],
+    [
+     0.05,
+     "counter 51"
+    ],
+    [
+     0.27,
+     "tpm-tis 3059736"
+    ],
+    [
+     1.78,
+     "increment 1: ok"
+    ],
+    [
+     3.28,
+     "increment 2: ok"
+    ],
+    [
+     4.79,
+     "increment 3: ok"
+    ],
+    [
+     6.29,
+     "increment 4: ok"
+    ],
+    [
+     6.31,
+     "increment 5: error"
+    ],
+    [
+     6.31,
+     "tpm-tis 3219480"
+    ],
+    [
+     7.82,
+     "increment 6: ok"
+    ],
+    [
+     9.32,
+     "increment 7: ok"
+    ],
+    [
+     10.83,
+     "increment 8: ok"
+    ],
+    [
+     12.33,
+     "increment 9: ok"
+    ],
+    [
+     12.35,
+     "increment 10: error"
+    ],
+    [
+     12.35,
+     "tpm-tis 3330072"
+    ],
+    [
+     13.86,
+     "increment 11: ok"
+    ],
+    [
+     15.36,
+     "increment 12: ok"
+    ],
+    [
+     16.87,
+     "increment 13: ok"
+    ],
+    [
+     18.38,
+     "increment 14: ok"
+    ],
+    [
+     18.39,
+     "increment 15: error"
+    ],
+    [
+     18.39,
+     "tpm-tis 3440664"
+    ],
+    [
+     19.9,
+     "increment 16: ok"
+    ],
+    [
+     21.41,
+     "increment 17: ok"
+    ],
+    [
+     22.91,
+     "increment 18: ok"
+    ],
+    [
+     24.42,
+     "increment 19: ok"
+    ],
+    [
+     24.44,
+     "increment 20: error"
+    ],
+    [
+     24.44,
+     "tpm-tis 3551256"
+    ],
+    [
+     25.95,
+     "increment 21: ok"
+    ],
+    [
+     27.46,
+     "increment 22: ok"
+    ],
+    [
+     28.96,
+     "increment 23: ok"
+    ],
+    [
+     30.47,
+     "increment 24: ok"
+    ],
+    [
+     30.49,
+     "increment 25: error"
+    ],
+    [
+     30.49,
+     "tpm-tis 3661848"
+    ],
+    [
+     32.0,
+     "increment 26: ok"
+    ],
+    [
+     33.5,
+     "increment 27: ok"
+    ],
+    [
+     35.01,
+     "increment 28: ok"
+    ],
+    [
+     36.52,
+     "increment 29: ok"
+    ],
+    [
+     36.53,
+     "increment 30: error"
+    ],
+    [
+     36.54,
+     "tpm-tis 3772440"
+    ],
+    [
+     38.04,
+     "increment 31: ok"
+    ],
+    [
+     39.55,
+     "increment 32: ok"
+    ],
+    [
+     41.05,
+     "increment 33: ok"
+    ],
+    [
+     42.56,
+     "increment 34: ok"
+    ],
+    [
+     42.58,
+     "increment 35: error"
+    ],
+    [
+     42.58,
+     "tpm-tis 3883032"
+    ],
+    [
+     44.09,
+     "increment 36: ok"
+    ],
+    [
+     45.59,
+     "increment 37: ok"
+    ],
+    [
+     47.1,
+     "increment 38: ok"
+    ],
+    [
+     48.61,
+     "increment 39: ok"
+    ],
+    [
+     48.62,
+     "increment 40: error"
+    ],
+    [
+     48.63,
+     "tpm-tis 3993624"
+    ],
+    [
+     50.13,
+     "increment 41: ok"
+    ],
+    [
+     51.64,
+     "increment 42: ok"
+    ],
+    [
+     53.14,
+     "increment 43: ok"
+    ],
+    [
+     54.65,
+     "increment 44: ok"
+    ],
+    [
+     54.67,
+     "increment 45: error"
+    ],
+    [
+     54.67,
+     "tpm-tis 4104216"
+    ],
+    [
+     56.18,
+     "increment 46: ok"
+    ],
+    [
+     57.68,
+     "increment 47: ok"
+    ],
+    [
+     59.19,
+     "increment 48: ok"
+    ],
+    [
+     60.7,
+     "increment 49: ok"
+    ],
+    [
+     60.71,
+     "increment 50: error"
+    ],
+    [
+     60.71,
+     "tpm-tis 4214808"
+    ],
+    [
+     60.93,
+     "tpm-tis 4284439"
+    ],
+    [
+     60.94,
+     "counter 91"
+    ],
+    [
+     60.94,
+     "tabrm 28677"
+    ]
+   ]
+  },
+  {
+   "case": "finish-after",
+   "cmd": "at-live.sh after 50",
+   "plan": {
+    "cc": [
+     308
+    ],
+    "mode": "finish",
+    "hold_ms": 1500
+   },
+   "lines": [
+    [
+     0.04,
+     "tabrm 28677"
+    ],
+    [
+     0.05,
+     "counter 91"
+    ],
+    [
+     0.27,
+     "tpm-tis 4546583"
+    ],
+    [
+     1.77,
+     "increment 1: ok"
+    ],
+    [
+     3.28,
+     "increment 2: ok"
+    ],
+    [
+     4.79,
+     "increment 3: ok"
+    ],
+    [
+     6.29,
+     "increment 4: ok"
+    ],
+    [
+     6.31,
+     "increment 5: error"
+    ],
+    [
+     6.31,
+     "tpm-tis 4706327"
+    ],
+    [
+     9.3,
+     "increment 6: ok"
+    ],
+    [
+     10.81,
+     "increment 7: ok"
+    ],
+    [
+     12.31,
+     "increment 8: ok"
+    ],
+    [
+     13.82,
+     "increment 9: ok"
+    ],
+    [
+     13.83,
+     "increment 10: error"
+    ],
+    [
+     13.84,
+     "tpm-tis 4816919"
+    ],
+    [
+     16.83,
+     "increment 11: ok"
+    ],
+    [
+     18.33,
+     "increment 12: ok"
+    ],
+    [
+     19.84,
+     "increment 13: ok"
+    ],
+    [
+     21.35,
+     "increment 14: ok"
+    ],
+    [
+     21.36,
+     "increment 15: error"
+    ],
+    [
+     21.37,
+     "tpm-tis 4927511"
+    ],
+    [
+     24.36,
+     "increment 16: ok"
+    ],
+    [
+     25.87,
+     "increment 17: ok"
+    ],
+    [
+     27.37,
+     "increment 18: ok"
+    ],
+    [
+     28.88,
+     "increment 19: ok"
+    ],
+    [
+     28.89,
+     "increment 20: error"
+    ],
+    [
+     28.89,
+     "tpm-tis 5038103"
+    ],
+    [
+     31.89,
+     "increment 21: ok"
+    ],
+    [
+     33.39,
+     "increment 22: ok"
+    ],
+    [
+     34.9,
+     "increment 23: ok"
+    ],
+    [
+     36.41,
+     "increment 24: ok"
+    ],
+    [
+     36.42,
+     "increment 25: error"
+    ],
+    [
+     36.43,
+     "tpm-tis 5148695"
+    ],
+    [
+     39.42,
+     "increment 26: ok"
+    ],
+    [
+     40.92,
+     "increment 27: ok"
+    ],
+    [
+     42.43,
+     "increment 28: ok"
+    ],
+    [
+     43.94,
+     "increment 29: ok"
+    ],
+    [
+     43.95,
+     "increment 30: error"
+    ],
+    [
+     43.95,
+     "tpm-tis 5259287"
+    ],
+    [
+     46.95,
+     "increment 31: ok"
+    ],
+    [
+     48.46,
+     "increment 32: ok"
+    ],
+    [
+     49.96,
+     "increment 33: ok"
+    ],
+    [
+     51.47,
+     "increment 34: ok"
+    ],
+    [
+     51.49,
+     "increment 35: error"
+    ],
+    [
+     51.49,
+     "tpm-tis 5369879"
+    ],
+    [
+     54.48,
+     "increment 36: ok"
+    ],
+    [
+     55.99,
+     "increment 37: ok"
+    ],
+    [
+     57.49,
+     "increment 38: ok"
+    ],
+    [
+     59.0,
+     "increment 39: ok"
+    ],
+    [
+     59.02,
+     "increment 40: error"
+    ],
+    [
+     59.02,
+     "tpm-tis 5480471"
+    ],
+    [
+     62.01,
+     "increment 41: ok"
+    ],
+    [
+     63.52,
+     "increment 42: ok"
+    ],
+    [
+     65.02,
+     "increment 43: ok"
+    ],
+    [
+     66.53,
+     "increment 44: ok"
+    ],
+    [
+     66.54,
+     "increment 45: error"
+    ],
+    [
+     66.54,
+     "tpm-tis 5591063"
+    ],
+    [
+     69.54,
+     "increment 46: ok"
+    ],
+    [
+     71.05,
+     "increment 47: ok"
+    ],
+    [
+     72.55,
+     "increment 48: ok"
+    ],
+    [
+     74.06,
+     "increment 49: ok"
+    ],
+    [
+     74.07,
+     "increment 50: error"
+    ],
+    [
+     74.07,
+     "tpm-tis 5701655"
+    ],
+    [
+     74.29,
+     "tpm-tis 5771287"
+    ],
+    [
+     75.56,
+     "counter 141"
+    ],
+    [
+     75.57,
+     "tabrm 28677"
+    ]
+   ]
+  },
+  {
+   "case": "drop-between",
+   "cmd": "at-live.sh between 50",
+   "plan": {
+    "cc": [
+     308
+    ],
+    "mode": "drop",
+    "hold_ms": 1500
+   },
+   "lines": [
+    [
+     0.04,
+     "tabrm 28677"
+    ],
+    [
+     0.05,
+     "counter 141"
+    ],
+    [
+     1.55,
+     "increment 1: ok"
+    ],
+    [
+     3.06,
+     "increment 2: ok"
+    ],
+    [
+     4.57,
+     "increment 3: ok"
+    ],
+    [
+     6.07,
+     "increment 4: ok"
+    ],
+    [
+     6.08,
+     "kill 5771287"
+    ],
+    [
+     6.29,
+     "tpm-tis 6098968"
+    ],
+    [
+     7.8,
+     "increment 5: ok"
+    ],
+    [
+     9.3,
+     "increment 6: ok"
+    ],
+    [
+     10.81,
+     "increment 7: ok"
+    ],
+    [
+     12.32,
+     "increment 8: ok"
+    ],
+    [
+     13.82,
+     "increment 9: ok"
+    ],
+    [
+     13.82,
+     "kill 6098968"
+    ],
+    [
+     14.05,
+     "tpm-tis 6295576"
+    ],
+    [
+     15.56,
+     "increment 10: ok"
+    ],
+    [
+     17.06,
+     "increment 11: ok"
+    ],
+    [
+     18.57,
+     "increment 12: ok"
+    ],
+    [
+     20.07,
+     "increment 13: ok"
+    ],
+    [
+     21.58,
+     "increment 14: ok"
+    ],
+    [
+     21.58,
+     "kill 6295576"
+    ],
+    [
+     21.8,
+     "tpm-tis 6492184"
+    ],
+    [
+     23.31,
+     "increment 15: ok"
+    ],
+    [
+     24.82,
+     "increment 16: ok"
+    ],
+    [
+     26.33,
+     "increment 17: ok"
+    ],
+    [
+     27.83,
+     "increment 18: ok"
+    ],
+    [
+     29.34,
+     "increment 19: ok"
+    ],
+    [
+     29.34,
+     "kill 6492184"
+    ],
+    [
+     29.57,
+     "tpm-tis 6791191"
+    ],
+    [
+     31.07,
+     "increment 20: ok"
+    ],
+    [
+     32.58,
+     "increment 21: ok"
+    ],
+    [
+     34.09,
+     "increment 22: ok"
+    ],
+    [
+     35.6,
+     "increment 23: ok"
+    ],
+    [
+     37.1,
+     "increment 24: ok"
+    ],
+    [
+     37.11,
+     "kill 6791191"
+    ],
+    [
+     37.32,
+     "tpm-tis 6987799"
+    ],
+    [
+     38.83,
+     "increment 25: ok"
+    ],
+    [
+     40.34,
+     "increment 26: ok"
+    ],
+    [
+     41.84,
+     "increment 27: ok"
+    ],
+    [
+     43.35,
+     "increment 28: ok"
+    ],
+    [
+     44.86,
+     "increment 29: ok"
+    ],
+    [
+     44.86,
+     "kill 6987799"
+    ],
+    [
+     45.08,
+     "tpm-tis 7184408"
+    ],
+    [
+     46.58,
+     "increment 30: ok"
+    ],
+    [
+     48.09,
+     "increment 31: ok"
+    ],
+    [
+     49.6,
+     "increment 32: ok"
+    ],
+    [
+     51.11,
+     "increment 33: ok"
+    ],
+    [
+     52.61,
+     "increment 34: ok"
+    ],
+    [
+     52.62,
+     "kill 7184408"
+    ],
+    [
+     52.84,
+     "tpm-tis 7381015"
+    ],
+    [
+     54.35,
+     "increment 35: ok"
+    ],
+    [
+     55.86,
+     "increment 36: ok"
+    ],
+    [
+     57.37,
+     "increment 37: ok"
+    ],
+    [
+     58.87,
+     "increment 38: ok"
+    ],
+    [
+     60.38,
+     "increment 39: ok"
+    ],
+    [
+     60.38,
+     "kill 7381015"
+    ],
+    [
+     60.59,
+     "tpm-tis 7577624"
+    ],
+    [
+     62.1,
+     "increment 40: ok"
+    ],
+    [
+     63.6,
+     "increment 41: ok"
+    ],
+    [
+     65.11,
+     "increment 42: ok"
+    ],
+    [
+     66.62,
+     "increment 43: ok"
+    ],
+    [
+     68.13,
+     "increment 44: ok"
+    ],
+    [
+     68.13,
+     "kill 7577624"
+    ],
+    [
+     68.35,
+     "tpm-tis 7774231"
+    ],
+    [
+     69.86,
+     "increment 45: ok"
+    ],
+    [
+     71.37,
+     "increment 46: ok"
+    ],
+    [
+     72.88,
+     "increment 47: ok"
+    ],
+    [
+     74.39,
+     "increment 48: ok"
+    ],
+    [
+     75.9,
+     "increment 49: ok"
+    ],
+    [
+     75.91,
+     "kill 7774231"
+    ],
+    [
+     76.13,
+     "tpm-tis 7970840"
+    ],
+    [
+     77.64,
+     "increment 50: ok"
+    ],
+    [
+     77.64,
+     "counter 191"
+    ],
+    [
+     77.64,
+     "tabrm 28677"
+    ]
+   ]
+  },
+  {
+   "case": "drop-before",
+   "cmd": "at-live.sh before 50",
+   "plan": {
+    "cc": [
+     308
+    ],
+    "mode": "drop",
+    "hold_ms": 1500
+   },
+   "lines": [
+    [
+     0.05,
+     "tabrm 28677"
+    ],
+    [
+     0.05,
+     "counter 191"
+    ],
+    [
+     0.28,
+     "tpm-tis 8249368"
+    ],
+    [
+     1.79,
+     "increment 1: ok"
+    ],
+    [
+     3.3,
+     "increment 2: ok"
+    ],
+    [
+     4.81,
+     "increment 3: ok"
+    ],
+    [
+     6.32,
+     "increment 4: ok"
+    ],
+    [
+     6.33,
+     "increment 5: error"
+    ],
+    [
+     6.33,
+     "tpm-tis 8409112"
+    ],
+    [
+     7.84,
+     "increment 6: ok"
+    ],
+    [
+     9.35,
+     "increment 7: ok"
+    ],
+    [
+     10.85,
+     "increment 8: ok"
+    ],
+    [
+     12.36,
+     "increment 9: ok"
+    ],
+    [
+     12.38,
+     "increment 10: error"
+    ],
+    [
+     12.38,
+     "tpm-tis 8519704"
+    ],
+    [
+     13.88,
+     "increment 11: ok"
+    ],
+    [
+     15.39,
+     "increment 12: ok"
+    ],
+    [
+     16.9,
+     "increment 13: ok"
+    ],
+    [
+     18.4,
+     "increment 14: ok"
+    ],
+    [
+     18.42,
+     "increment 15: error"
+    ],
+    [
+     18.42,
+     "tpm-tis 8630296"
+    ],
+    [
+     19.93,
+     "increment 16: ok"
+    ],
+    [
+     21.44,
+     "increment 17: ok"
+    ],
+    [
+     22.94,
+     "increment 18: ok"
+    ],
+    [
+     24.45,
+     "increment 19: ok"
+    ],
+    [
+     24.46,
+     "increment 20: error"
+    ],
+    [
+     24.48,
+     "tpm-tis 8740888"
+    ],
+    [
+     25.98,
+     "increment 21: ok"
+    ],
+    [
+     27.49,
+     "increment 22: ok"
+    ],
+    [
+     28.99,
+     "increment 23: ok"
+    ],
+    [
+     30.5,
+     "increment 24: ok"
+    ],
+    [
+     30.52,
+     "increment 25: error"
+    ],
+    [
+     30.52,
+     "tpm-tis 8851480"
+    ],
+    [
+     32.03,
+     "increment 26: ok"
+    ],
+    [
+     33.54,
+     "increment 27: ok"
+    ],
+    [
+     35.04,
+     "increment 28: ok"
+    ],
+    [
+     36.55,
+     "increment 29: ok"
+    ],
+    [
+     36.56,
+     "increment 30: error"
+    ],
+    [
+     36.56,
+     "tpm-tis 8962072"
+    ],
+    [
+     38.07,
+     "increment 31: ok"
+    ],
+    [
+     39.58,
+     "increment 32: ok"
+    ],
+    [
+     41.08,
+     "increment 33: ok"
+    ],
+    [
+     42.59,
+     "increment 34: ok"
+    ],
+    [
+     42.6,
+     "increment 35: error"
+    ],
+    [
+     42.61,
+     "tpm-tis 9072664"
+    ],
+    [
+     44.11,
+     "increment 36: ok"
+    ],
+    [
+     45.62,
+     "increment 37: ok"
+    ],
+    [
+     47.13,
+     "increment 38: ok"
+    ],
+    [
+     48.63,
+     "increment 39: ok"
+    ],
+    [
+     48.65,
+     "increment 40: error"
+    ],
+    [
+     48.65,
+     "tpm-tis 9183256"
+    ],
+    [
+     50.16,
+     "increment 41: ok"
+    ],
+    [
+     51.66,
+     "increment 42: ok"
+    ],
+    [
+     53.17,
+     "increment 43: ok"
+    ],
+    [
+     54.67,
+     "increment 44: ok"
+    ],
+    [
+     54.69,
+     "increment 45: error"
+    ],
+    [
+     54.69,
+     "tpm-tis 9293848"
+    ],
+    [
+     56.2,
+     "increment 46: ok"
+    ],
+    [
+     57.7,
+     "increment 47: ok"
+    ],
+    [
+     59.21,
+     "increment 48: ok"
+    ],
+    [
+     60.72,
+     "increment 49: ok"
+    ],
+    [
+     60.73,
+     "increment 50: error"
+    ],
+    [
+     60.74,
+     "tpm-tis 9404440"
+    ],
+    [
+     60.95,
+     "tpm-tis 9474071"
+    ],
+    [
+     60.96,
+     "counter 231"
+    ],
+    [
+     60.96,
+     "tabrm 28677"
+    ]
+   ]
+  },
+  {
+   "case": "drop-after",
+   "cmd": "at-live.sh after 50",
+   "plan": {
+    "cc": [
+     308
+    ],
+    "mode": "drop",
+    "hold_ms": 1500
+   },
+   "lines": [
+    [
+     0.04,
+     "tabrm 28677"
+    ],
+    [
+     0.05,
+     "counter 231"
+    ],
+    [
+     0.27,
+     "tpm-tis 9736216"
+    ],
+    [
+     1.78,
+     "increment 1: ok"
+    ],
+    [
+     3.28,
+     "increment 2: ok"
+    ],
+    [
+     4.79,
+     "increment 3: ok"
+    ],
+    [
+     6.3,
+     "increment 4: ok"
+    ],
+    [
+     6.32,
+     "increment 5: error"
+    ],
+    [
+     6.32,
+     "tpm-tis 9895960"
+    ],
+    [
+     7.83,
+     "increment 6: ok"
+    ],
+    [
+     9.34,
+     "increment 7: ok"
+    ],
+    [
+     10.85,
+     "increment 8: ok"
+    ],
+    [
+     12.35,
+     "increment 9: ok"
+    ],
+    [
+     12.37,
+     "increment 10: error"
+    ],
+    [
+     12.37,
+     "tpm-tis 10006552"
+    ],
+    [
+     13.88,
+     "increment 11: ok"
+    ],
+    [
+     15.39,
+     "increment 12: ok"
+    ],
+    [
+     16.89,
+     "increment 13: ok"
+    ],
+    [
+     18.4,
+     "increment 14: ok"
+    ],
+    [
+     18.41,
+     "increment 15: error"
+    ],
+    [
+     18.42,
+     "tpm-tis 10117144"
+    ],
+    [
+     19.92,
+     "increment 16: ok"
+    ],
+    [
+     21.43,
+     "increment 17: ok"
+    ],
+    [
+     22.94,
+     "increment 18: ok"
+    ],
+    [
+     24.45,
+     "increment 19: ok"
+    ],
+    [
+     24.46,
+     "increment 20: error"
+    ],
+    [
+     24.47,
+     "tpm-tis 10227736"
+    ],
+    [
+     25.98,
+     "increment 21: ok"
+    ],
+    [
+     27.48,
+     "increment 22: ok"
+    ],
+    [
+     28.99,
+     "increment 23: ok"
+    ],
+    [
+     30.49,
+     "increment 24: ok"
+    ],
+    [
+     30.51,
+     "increment 25: error"
+    ],
+    [
+     30.51,
+     "tpm-tis 10338328"
+    ],
+    [
+     32.02,
+     "increment 26: ok"
+    ],
+    [
+     33.53,
+     "increment 27: ok"
+    ],
+    [
+     35.04,
+     "increment 28: ok"
+    ],
+    [
+     36.55,
+     "increment 29: ok"
+    ],
+    [
+     36.56,
+     "increment 30: error"
+    ],
+    [
+     36.56,
+     "tpm-tis 10448920"
+    ],
+    [
+     38.07,
+     "increment 31: ok"
+    ],
+    [
+     39.58,
+     "increment 32: ok"
+    ],
+    [
+     41.09,
+     "increment 33: ok"
+    ],
+    [
+     42.6,
+     "increment 34: ok"
+    ],
+    [
+     42.61,
+     "increment 35: error"
+    ],
+    [
+     42.61,
+     "tpm-tis 10559512"
+    ],
+    [
+     44.12,
+     "increment 36: ok"
+    ],
+    [
+     45.63,
+     "increment 37: ok"
+    ],
+    [
+     47.13,
+     "increment 38: ok"
+    ],
+    [
+     48.64,
+     "increment 39: ok"
+    ],
+    [
+     48.65,
+     "increment 40: error"
+    ],
+    [
+     48.66,
+     "tpm-tis 10670104"
+    ],
+    [
+     50.16,
+     "increment 41: ok"
+    ],
+    [
+     51.67,
+     "increment 42: ok"
+    ],
+    [
+     53.18,
+     "increment 43: ok"
+    ],
+    [
+     54.68,
+     "increment 44: ok"
+    ],
+    [
+     54.7,
+     "increment 45: error"
+    ],
+    [
+     54.7,
+     "tpm-tis 10780696"
+    ],
+    [
+     56.21,
+     "increment 46: ok"
+    ],
+    [
+     57.72,
+     "increment 47: ok"
+    ],
+    [
+     59.23,
+     "increment 48: ok"
+    ],
+    [
+     60.73,
+     "increment 49: ok"
+    ],
+    [
+     60.75,
+     "increment 50: error"
+    ],
+    [
+     60.75,
+     "tpm-tis 10891288"
+    ],
+    [
+     60.97,
+     "tpm-tis 10960919"
+    ],
+    [
+     60.98,
+     "counter 271"
+    ],
+    [
+     60.98,
+     "tabrm 28677"
+    ]
+   ]
+  },
+  {
+   "case": "stall",
+   "cmd": "at-live.sh stall 8 3000",
+   "plan": {
+    "cc": [
+     308
+    ],
+    "mode": "finish",
+    "stall_nth": 3,
+    "stall_ms": 10000
+   },
+   "lines": [
+    [
+     0.04,
+     "tabrm 28677"
+    ],
+    [
+     0.04,
+     "counter 271"
+    ],
+    [
+     0.27,
+     "tpm-tis 11223064"
+    ],
+    [
+     0.27,
+     "increment 1: ok"
+    ],
+    [
+     0.28,
+     "increment 2: ok"
+    ],
+    [
+     5.29,
+     "increment 3: error"
+    ],
+    [
+     9.29,
+     "increment 4: error"
+    ],
+    [
+     10.28,
+     "increment 5: ok"
+    ],
+    [
+     10.28,
+     "increment 6: ok"
+    ],
+    [
+     10.29,
+     "increment 7: ok"
+    ],
+    [
+     10.29,
+     "increment 8: ok"
+    ],
+    [
+     10.29,
+     "tpm-tis 11223064"
+    ],
+    [
+     10.51,
+     "counter 278"
+    ],
+    [
+     10.52,
+     "tabrm 28677"
+    ]
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "case": "finish-between",
+   "sent": 50,
+   "ok": 50,
+   "error": 0,
+   "counter": "1 -> 51 (+50)",
+   "tabrm_pids": [
+    "28677"
+   ],
+   "held": 50,
+   "cancelled_while_running": 0,
+   "dropped": 0,
+   "cancel_ms": []
+  },
+  {
+   "case": "finish-before",
+   "sent": 50,
+   "ok": 40,
+   "error": 10,
+   "counter": "51 -> 91 (+40)",
+   "tabrm_pids": [
+    "28677"
+   ],
+   "held": 40,
+   "cancelled_while_running": 0,
+   "dropped": 0,
+   "cancel_ms": []
+  },
+  {
+   "case": "finish-after",
+   "sent": 50,
+   "ok": 40,
+   "error": 10,
+   "counter": "91 -> 141 (+50)",
+   "tabrm_pids": [
+    "28677"
+   ],
+   "held": 50,
+   "cancelled_while_running": 10,
+   "dropped": 0,
+   "cancel_ms": [
+    16,
+    19,
+    19,
+    17,
+    19,
+    18,
+    21,
+    21,
+    17,
+    236
+   ]
+  },
+  {
+   "case": "drop-between",
+   "sent": 50,
+   "ok": 50,
+   "error": 0,
+   "counter": "141 -> 191 (+50)",
+   "tabrm_pids": [
+    "28677"
+   ],
+   "held": 50,
+   "cancelled_while_running": 0,
+   "dropped": 0,
+   "cancel_ms": []
+  },
+  {
+   "case": "drop-before",
+   "sent": 50,
+   "ok": 40,
+   "error": 10,
+   "counter": "191 -> 231 (+40)",
+   "tabrm_pids": [
+    "28677"
+   ],
+   "held": 40,
+   "cancelled_while_running": 0,
+   "dropped": 0,
+   "cancel_ms": []
+  },
+  {
+   "case": "drop-after",
+   "sent": 50,
+   "ok": 40,
+   "error": 10,
+   "counter": "231 -> 271 (+40)",
+   "tabrm_pids": [
+    "28677"
+   ],
+   "held": 50,
+   "cancelled_while_running": 10,
+   "dropped": 10,
+   "cancel_ms": [
+    21,
+    19,
+    18,
+    19,
+    16,
+    18,
+    18,
+    19,
+    17,
+    241
+   ]
+  },
+  {
+   "case": "stall",
+   "sent": 8,
+   "ok": 6,
+   "error": 2,
+   "counter": "271 -> 278 (+7)",
+   "tabrm_pids": [
+    "28677"
+   ],
+   "held": 1,
+   "cancelled_while_running": 1,
+   "dropped": 0,
+   "cancel_ms": [
+    3004
+   ]
+  }
+ ]
+}

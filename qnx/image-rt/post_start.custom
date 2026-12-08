@@ -1,0 +1,3 @@
+# local/snippets/post_start.custom
+/system/bin/rt-demo.sh
+/system/bin/rt-check.sh

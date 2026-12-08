@@ -1,0 +1,17 @@
+qnx-loader: measured boot shim
+qnx-loader: QNX image loaded and measured into PCR4
+qnx-loader: IFS files measured into PCR9: 0x0000000000000040
+qnx-loader: event log copied to 0x0000000010000000
+AT-CHECK begin
+AT-CHECK getrandom
+AT-CHECK pcrread
+AT-CHECK ek ok
+AT-CHECK ak ok
+AT-CHECK quote ok
+AT-RESTART between-commands ok=20/20
+AT-CHECK after-restart pcrread ok
+AT-CRED released: control service may start
+attestd: serving evidence on port 7300
+AT-READY attestd
+AT-CHECK slog
+AT-CHECK end

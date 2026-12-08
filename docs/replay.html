@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tpm-tis replay</title>
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--ink:#16191d;--ink2:#4b535c;--line:#d5d9de;--ours:#1d4ed8;--ok:#0f7b3d;--bad:#b42318;--hl:#fff1b8;--hlb:#c99a00;--mono:"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--panel:#181b20;--ink:#e8eaed;--ink2:#a3abb5;--line:#2c3138;--ours:#7aa2ff;--ok:#4cc38a;--bad:#ff7b72;--hl:#3a3212;--hlb:#c9a227}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 18px;max-width:900px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+nav button{font:inherit;font-size:15px;padding:7px 12px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{border-color:var(--ours);color:var(--ours);font-weight:600}
+nav .play{margin-left:auto}
+.state{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.state div{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:9px 12px}
+.state b{display:block;font-size:13px;color:var(--ink2);font-weight:600}
+.state span{font-size:17px;font-weight:600}
+.state .bad{color:var(--bad)}.state .ok{color:var(--ok)}
+h2{font-size:19px;margin:6px 0 10px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+section{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+section h3{margin:0;font-size:14px;padding:7px 12px;border-bottom:1px solid var(--line);color:var(--ink2)}
+pre{margin:0;padding:10px 12px;font:13.5px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word}
+pre .l{display:block}
+pre .hid{visibility:hidden}
+mark{background:var(--hl);color:inherit;outline:1px solid var(--hlb);border-radius:3px}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+footer{color:var(--ink2);font-size:14px;margin-top:8px}
+.cols.one{grid-template-columns:1fr}
+.ex{padding:0 0 4px;margin-bottom:26px}
+.ex h3{font-size:15px;color:var(--ink)}
+.ex .pick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 12px 4px}
+.ex .pick button{font:inherit;font-size:15px;text-align:left;padding:8px 12px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;flex:1 1 220px}
+.ex .pick button b{display:block;font-size:13px;color:var(--ink2)}
+.ex .pick button[aria-pressed=true]{border-color:var(--ours);box-shadow:inset 0 0 0 1px var(--ours)}
+.ex svg{display:block;width:100%;height:auto;max-width:900px;margin:6px auto 0;color:var(--ink)}
+.ex .lane{fill:none;stroke:var(--line);stroke-width:1.5}
+.ex .lbl{font:600 14px -apple-system,"Helvetica Neue",Arial,sans-serif;fill:currentColor}
+.ex .msg{font:13px var(--mono);fill:currentColor}
+.ex .why{font:13px -apple-system,"Helvetica Neue",Arial,sans-serif;fill:var(--ink2)}
+.ex .arr{stroke:currentColor;stroke-width:1.8;fill:none}.ex .arr.back{stroke-dasharray:5 4}
+.ex .bad{stroke:var(--bad);fill:var(--bad)}.ex .okc{fill:var(--ok)}
+.ex .note{padding:4px 14px 0;margin:0;color:var(--ink2);font-size:15px}
+.ex table{border-collapse:collapse;margin:10px 12px 12px;font-size:14px;width:calc(100% - 24px)}
+.ex th,.ex td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}
+.ex th:first-child,.ex td:first-child{text-align:left}
+.ex th{color:var(--ink2);font-weight:600}
+.ex .sum{font-weight:600}
+.ex .flowwrap{overflow-x:auto;padding:0 12px}
+.ex td,.ex th{white-space:nowrap}.ex .short{display:none}
+@media (max-width:820px){.ex svg{min-width:640px}.ex .long{display:none}.ex .short{display:inline}.ex table{font-size:13px}.ex th,.ex td{padding:5px 4px}.cols{grid-template-columns:1fr}.state{grid-template-columns:repeat(2,minmax(0,1fr))}nav .play{margin-left:0}}
+</style></head><body><main>
+<h1>tpm-tis: one device, six boots, replayed from the logs</h1>
+<p class="sub">QNX 8.0 x86_64 with the system security policy enforced, under QEMU with swtpm as the TPM. One disk image per boot, one TPM for all six, so the TPM's state carries over. Every line below is copied from <code id="run"></code> in the repository.</p>
+<section class="ex" id="ex" aria-labelledby="exh"><h3 id="exh">Kill the driver during a TPM command: pick the moment</h3>
+<div class="pick" id="pick" role="group" aria-label="When the driver dies"></div>
+<div class="flowwrap"><svg id="flow" viewBox="0 0 900 250" role="img" aria-labelledby="flowdesc"><desc id="flowdesc"></desc></svg></div>
+<p class="note" id="exnote"></p>
+<table><thead><tr><th>Run</th><th>Sent</th><th>Worked</th><th>Error<span class="long"> to the caller</span></th><th><span class="long">TPM counter</span><span class="short">Counter</span></th></tr></thead><tbody id="exrows"></tbody></table>
+</section>
+<div id="boots"><nav id="nav" aria-label="Boots"></nav>
+<div class="state" id="state" aria-live="polite"></div>
+<h2 id="title"></h2>
+<div class="cols" id="cols">
+<div><section><h3>device console (serial)</h3><pre id="console"></pre></section>
+<section id="testsec"><h3>driver tests on this boot (serial)</h3><pre id="tests"></pre></section></div>
+<div id="right"><section id="versec"><h3>verifier off the device (host)</h3><pre id="verifier"></pre></section>
+<section id="sshsec"><h3>root logs in over ssh (host)</h3><pre id="ssh"></pre></section></div>
+</div>
+</div>
+<footer>Generated by <code>tools/make-replay.py</code>. The table under the diagram counts the <code>AT-ONCE</code> lines of boots 1-3 and the <code>once</code> lines of the aarch64 log. The aarch64 view is <code>aarch64-demo-serial.log</code>: a TPM client runs while the driver is killed twice, then the three counted fault points.</footer>
+</main>
+<script type="application/json" id="data">{"run": "2026-12-02-release-boots", "boots": [{"n": 1, "title": "image as built: attest, then seal the device credential to the release key", "console": ["qnx-loader: IFS files measured into PCR9: 0x0000000000000057", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5", "tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]", "AT-QTD no rollback floor provisioned yet", "AT-SECPOL system policy in force since the IFS started", "AT-QTD mounted system image: version: 2 (0x2)", "AT-QTD floor now 2", "AT-CRED refused: nothing sealed at 0x81010010; staying in safe mode", "AT-READY attestd"], "verifier": ["PASS quote signed by the enrolled attestation key, carries our nonce, PCR digest matches", "     TPM boot counters: reset 1, restart 0", "     PCR5 includes the two ExitBootServices events logged after the copy", "PASS firmware event log reproduces PCR0,1,2,3,4,5,6,7,9", "PASS 87 IFS files measured at boot match the build", "PASS PCR4 equals the value predicted from the shipped boot images", "VERDICT: TRUSTED", "PROVISIONED device credential sealed to the release key: each signed release policy unseals it"], "ssh": ["logged in as root, secpol type user_root_t", "tpm2_getrandom via tabrm: refused: ERROR: Could not load tcti, got: \"libtcti_tabrm.so.1\"", "open /dev/tpmrm0: refused: ls: /dev/tpmrm0: Operation not permitted", "open /dev/tpm0: refused: ls: /dev/tpm0: Operation not permitted", "ordinary commands still work: QNX 8.0.0"], "tests": ["AT-RESTART between-commands ok=20/20", "AT-RESTART under load: 20 driver kills, commands ok 359, failed 0; afterwards 5/5 ok", "AT-ONCE driver killed between commands: 50 sent, 50 ok, 0 error; TPM counter 1 -> 51 (+50)", "AT-ONCE driver dies after taking a command, before the TPM sees it: 50 sent, 40 ok, 10 error; TPM counter 51 -> 91 (+40)", "AT-ONCE driver dies right after handing a command to the TPM: 50 sent, 40 ok, 10 error; TPM counter 91 -> 141 (+50)", "AT-RESTART after the fault tests: 5/5 ok", "AT-RESTART tabrm still running (pid  40964 )", "AT-SECPOL rogue_t denied: no rule lets it connect to tabrm_t", "AT-SECPOL attestd_t cannot open the driver directly: ls: /dev/tpm0: Operation not permitted", "AT-SECPOL type  20483 tpmsup_t  proc/boot/tpm-sup", "AT-SECPOL type  40964 tabrm_t__run  proc/boot/tabrm", "AT-SECPOL type  8060951 tpm_t  proc/boot/tpm-tis", "AT-SECPOL type  290830 io_sock_t__run  system/bin/io-sock", "AT-IRQ  pid tid name", "AT-IRQ  8060951  1 proc/boot/tpm-tis", "AT-IRQ  1  0x5  1 ----- =NONE"], "state": {"floor": "2", "mount": "version 2 mounted", "cred": "nothing sealed yet; then sealed to the release key", "verdict": "TRUSTED"}}, {"n": 2, "title": "same image, next boot: the TPM releases the credential under release 2's signed policy", "console": ["qnx-loader: IFS files measured into PCR9: 0x0000000000000057", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5", "tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]", "AT-QTD rollback floor from TPM: 2", "AT-SECPOL system policy in force since the IFS started", "AT-QTD mounted system image: version: 2 (0x2)", "AT-QTD floor now 2", "AT-CRED released by release 2's signed policy (PCR4,9, floor <= 2): control service may start", "AT-READY attestd"], "verifier": ["PASS quote signed by the enrolled attestation key, carries our nonce, PCR digest matches", "     TPM boot counters: reset 1, restart 1", "     PCR5 includes the two ExitBootServices events logged after the copy", "PASS firmware event log reproduces PCR0,1,2,3,4,5,6,7,9", "PASS 87 IFS files measured at boot match the build", "PASS PCR4 equals the value predicted from the shipped boot images", "VERDICT: TRUSTED"], "ssh": [], "tests": ["AT-RESTART between-commands ok=20/20", "AT-RESTART under load: 20 driver kills, commands ok 391, failed 0; afterwards 5/5 ok", "AT-ONCE driver killed between commands: 50 sent, 50 ok, 0 error; TPM counter 141 -> 191 (+50)", "AT-ONCE driver dies after taking a command, before the TPM sees it: 50 sent, 40 ok, 10 error; TPM counter 191 -> 231 (+40)", "AT-ONCE driver dies right after handing a command to the TPM: 50 sent, 40 ok, 10 error; TPM counter 231 -> 281 (+50)", "AT-RESTART after the fault tests: 5/5 ok", "AT-RESTART tabrm still running (pid  40964 )", "AT-SECPOL rogue_t denied: no rule lets it connect to tabrm_t", "AT-SECPOL attestd_t cannot open the driver directly: ls: /dev/tpm0: Operation not permitted", "AT-SECPOL type  20483 tpmsup_t  proc/boot/tpm-sup", "AT-SECPOL type  40964 tabrm_t__run  proc/boot/tabrm", "AT-SECPOL type  8413207 tpm_t  proc/boot/tpm-tis", "AT-SECPOL type  290830 io_sock_t__run  system/bin/io-sock", "AT-IRQ  pid tid name", "AT-IRQ  8413207  1 proc/boot/tpm-tis", "AT-IRQ  1  0x5  1 ----- =NONE"], "state": {"floor": "2", "mount": "version 2 mounted", "cred": "released by the TPM: release 2's signed policy", "verdict": "TRUSTED"}}, {"n": 3, "title": "one line added to the IFS startup script", "console": ["qnx-loader: IFS files measured into PCR9: 0x0000000000000057", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5", "tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]", "AT-QTD rollback floor from TPM: 2", "AT-SECPOL system policy in force since the IFS started", "AT-QTD mounted system image: version: 2 (0x2)", "AT-QTD floor now 2", "AT-CRED refused: release 2's signed policy does not match the booted PCR4,9 values or this file's fields (tpm:parameter(1):value is out of range or is not correct for the context); staying in safe mode", "AT-READY attestd"], "verifier": ["PASS quote signed by the enrolled attestation key, carries our nonce, PCR digest matches", "     TPM boot counters: reset 1, restart 2", "     PCR5 includes the two ExitBootServices events logged after the copy", "PASS firmware event log reproduces PCR0,1,2,3,4,5,6,7,9", "FAIL 87 IFS files measured at boot match the build (1 differ)", "     changed: /proc/boot/startup-script  (ifs-relinked.build:25)", "     not compared: /proc/boot/build/ifs.build  (mkifs writes the build time and options into it on every build)", "FAIL PCR4 equals the value predicted from the shipped boot images", "     changed: ifs.bin (booted image digest 2aae50372b64c354..., build 618ff17761ec3259...)", "VERDICT: NOT TRUSTED"], "ssh": [], "tests": ["AT-RESTART between-commands ok=20/20", "AT-RESTART under load: 20 driver kills, commands ok 475, failed 0; afterwards 5/5 ok", "AT-ONCE driver killed between commands: 50 sent, 50 ok, 0 error; TPM counter 281 -> 331 (+50)", "AT-ONCE driver dies after taking a command, before the TPM sees it: 50 sent, 40 ok, 10 error; TPM counter 331 -> 371 (+40)", "AT-ONCE driver dies right after handing a command to the TPM: 50 sent, 40 ok, 10 error; TPM counter 371 -> 421 (+50)", "AT-RESTART after the fault tests: 5/5 ok", "AT-RESTART tabrm still running (pid  40964 )", "AT-SECPOL rogue_t denied: no rule lets it connect to tabrm_t", "AT-SECPOL attestd_t cannot open the driver directly: ls: /dev/tpm0: Operation not permitted", "AT-SECPOL type  20483 tpmsup_t  proc/boot/tpm-sup", "AT-SECPOL type  40964 tabrm_t__run  proc/boot/tabrm", "AT-SECPOL type  9461783 tpm_t  proc/boot/tpm-tis", "AT-SECPOL type  290830 io_sock_t__run  system/bin/io-sock", "AT-IRQ  pid tid name", "AT-IRQ  9461783  1 proc/boot/tpm-tis", "AT-IRQ  1  0x5  1 ----- =NONE"], "state": {"floor": "2", "mount": "version 2 mounted", "cred": "refused by the TPM: release 2's signed policy does not match this boot", "verdict": "NOT TRUSTED"}}, {"n": 4, "title": "older system image (QTD version 1), signed with the same key", "console": ["qnx-loader: IFS files measured into PCR9: 0x0000000000000057", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5", "tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]", "AT-QTD rollback floor from TPM: 2", "AT-QTD system image refused: its version is below the TPM rollback floor"], "verifier": [], "ssh": [], "tests": [], "state": {"floor": "2", "mount": "refused: below the floor", "cred": "not used on this boot", "verdict": "not run on this boot"}}, {"n": 5, "title": "update to release 3 (new IFS, system image version 3); the driver dies right after the TPM starts the floor increment", "console": ["qnx-loader: IFS files measured into PCR9: 0x0000000000000058", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5", "tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]", "AT-QTD rollback floor from TPM: 2", "AT-SECPOL system policy in force since the IFS started", "AT-QTD mounted system image: version: 3 (0x3)", "AT-QTD raising the floor to 3: the updater got an error (the driver was made to die right after starting the increment in the TPM)", "AT-QTD floor read again: 3", "AT-QTD floor now 3", "AT-CRED released by release 3's signed policy (PCR4,9, floor <= 3): control service may start"], "verifier": [], "ssh": [], "tests": [], "state": {"floor": "3", "mount": "version 3 mounted", "cred": "released by the TPM: release 3's signed policy", "verdict": "not run on this boot"}}, {"n": 6, "title": "release 3 again: the floor in the TPM is exactly 3", "console": ["qnx-loader: IFS files measured into PCR9: 0x0000000000000058", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=5", "tabrm: loading tcti module /proc/boot/libtcti_tis.so.1 [cmd_handler.c(908)]", "AT-QTD rollback floor from TPM: 3", "AT-SECPOL system policy in force since the IFS started", "AT-QTD mounted system image: version: 3 (0x3)", "AT-QTD floor now 3", "AT-CRED released by release 3's signed policy (PCR4,9, floor <= 3): control service may start"], "verifier": [], "ssh": [], "tests": [], "state": {"floor": "3", "mount": "version 3 mounted", "cred": "released by the TPM: release 3's signed policy", "verdict": "not run on this boot"}}], "arm": ["pids  | tpm-tis 24580  tabrm 28677", "irq  |  pid tid name", "irq  |  24580  1 proc/boot/tpm-tis", "irq  |  1  0x90  1 ----- =NONE", "tpm  | request 1 ok: 05b76d17531b0f98", "tpm  | request 2 ok: 6d9c0225c0ad68b4", "tpm  | request 3 ok: 904ff898eb469bfd", "tpm  | request 4 ok: a63b5f73a214b94b", "tpm  | request 5 ok: 6acb5e482d91668d", "tpm  | request 6 ok: e7af08d67f3eadf0", "tpm  | request 7 ok: a335ce0dde9df1bc", "tpm  | request 8 ok: 15b7a1effce1b767", "tpm  | request 9 ok: 98fef14feb8057da", "tpm  | request 10 ok: cd99538c69ac5806", "tpm  | request 11 ok: 4a45bc59cc85d90e", "tpm  | request 12 ok: de77f214991e7e2e", "tpm  | request 13 ok: 0d12173dcda61fa2", "kill  | SIGKILL tpm-tis", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (1)", "tcti-tis: driver had restarted before this command; resent", "tpm  | request 14 ok: 76bf53179ac91d3a", "tpm  | request 15 ok: 4b2231f06b1c5474", "tpm  | request 16 ok: 697586bf033f68d8", "tpm  | request 17 ok: ee449a47f79b47a1", "tpm  | request 18 ok: 4895fe4acf02deb6", "tpm  | request 19 ok: 03a02c8302e67c8c", "tpm  | request 20 ok: 33d3d592b63c52bb", "tpm  | request 21 ok: 00562c5b48f6e0c9", "tpm  | request 22 ok: 23f24aae6d097a9c", "tpm  | request 23 ok: 7da82354ecae7141", "tpm  | request 24 ok: 5742e8fdcf6c38a3", "tpm  | request 25 ok: 12b1ee3c3109081e", "tpm  | request 26 ok: 37737f96f7459f31", "pids  | tpm-tis 708631  tabrm 28677", "kill  | SIGKILL tpm-tis", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (2)", "tcti-tis: driver had restarted before this command; resent", "tpm  | request 27 ok: 55d7578d6a912aae", "tpm  | request 28 ok: df46c925832c61b6", "tpm  | request 29 ok: 7477e6982febed3d", "tpm  | request 30 ok: e4915bc04f003e1c", "tpm  | request 31 ok: 4c38f5945b3f99c1", "tpm  | request 32 ok: cc2e5a14a739a415", "tpm  | request 33 ok: 52da2279df2af576", "tpm  | request 34 ok: ff24fe53f6822763", "tpm  | request 35 ok: b7ee43de706cb254", "tpm  | request 36 ok: d569dbe63aef7940", "tpm  | request 37 ok: 2a31a7ab6954b500", "tpm  | request 38 ok: 531c72be4158736f", "tpm  | request 39 ok: 6321dc1f49483d49", "pids  | tpm-tis 1159191  tabrm 28677", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (3)", "tcti-tis: driver had restarted before this command; resent", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (4)", "tcti-tis: driver had restarted before this command; resent", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (5)", "tcti-tis: driver had restarted before this command; resent", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (6)", "tcti-tis: driver had restarted before this command; resent", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (7)", "tcti-tis: driver had restarted before this command; resent", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (8)", "tcti-tis: driver had restarted before this command; resent", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (9)", "tcti-tis: driver had restarted before this command; resent", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (10)", "tcti-tis: driver had restarted before this command; resent", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (11)", "tcti-tis: driver had restarted before this command; resent", "tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0 irq=144", "tcti-tis: reconnected to /dev/tpm0 (12)", "tcti-tis: driver had restarted before this command; resent", "once  | driver killed between commands: 50 sent, 50 ok, 0 error; TPM counter 1 -> 51 (+50)", "once  | driver dies after taking a command, before the TPM sees it: 50 sent, 40 ok, 10 error; TPM counter 51 -> 91 (+40)", "once  | driver dies right after handing a command to the TPM: 50 sent, 40 ok, 10 error; TPM counter 91 -> 141 (+50)", "pids  | tpm-tis 2699287  tabrm 28677"], "once": [[{"where": "x86_64, boot 1", "sent": 50, "ok": 50, "err": 0, "from": 1, "to": 51, "delta": 50}, {"where": "x86_64, boot 2", "sent": 50, "ok": 50, "err": 0, "from": 141, "to": 191, "delta": 50}, {"where": "x86_64, boot 3", "sent": 50, "ok": 50, "err": 0, "from": 281, "to": 331, "delta": 50}, {"where": "aarch64", "sent": 50, "ok": 50, "err": 0, "from": 1, "to": 51, "delta": 50}], [{"where": "x86_64, boot 1", "sent": 50, "ok": 40, "err": 10, "from": 51, "to": 91, "delta": 40}, {"where": "x86_64, boot 2", "sent": 50, "ok": 40, "err": 10, "from": 191, "to": 231, "delta": 40}, {"where": "x86_64, boot 3", "sent": 50, "ok": 40, "err": 10, "from": 331, "to": 371, "delta": 40}, {"where": "aarch64", "sent": 50, "ok": 40, "err": 10, "from": 51, "to": 91, "delta": 40}], [{"where": "x86_64, boot 1", "sent": 50, "ok": 40, "err": 10, "from": 91, "to": 141, "delta": 50}, {"where": "x86_64, boot 2", "sent": 50, "ok": 40, "err": 10, "from": 231, "to": 281, "delta": 50}, {"where": "x86_64, boot 3", "sent": 50, "ok": 40, "err": 10, "from": 371, "to": 421, "delta": 50}, {"where": "aarch64", "sent": 50, "ok": 40, "err": 10, "from": 91, "to": 141, "delta": 50}]]}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+$('run').textContent = 'results/' + D.run + '/';
+const MARK = [/irq=\d+/, /AT-QTD floor read again: \d+/, /rollback floor from TPM: \d+/, /system image refused[^)]*/,
+  /updater got an error/, /VERDICT: .*/, /changed: \S+/, /AT-CRED \w+/, /Operation not permitted/, /\(\+\d+\)/, /tabrm \d+/];
+function render(el, lines, reveal) {
+  el.textContent = '';
+  lines.forEach((t, i) => {
+    const s = document.createElement('span'); s.className = 'l';
+    let h = t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+    for (const re of MARK) { h = h.replace(re, m => '<mark>' + m + '</mark>'); }
+    if (/^PASS/.test(t)) h = '<span class="pass">' + h + '</span>';
+    if (/^FAIL/.test(t)) h = '<span class="fail">' + h + '</span>';
+    s.innerHTML = h || ' ';
+    if (reveal && i >= reveal) s.classList.add('hid');
+    el.appendChild(s);
+  });
+}
+const views = D.boots.map(b => ({key: String(b.n), label: 'Boot ' + b.n, b}));
+if (D.arm.length) views.push({key: 'arm', label: 'aarch64: kills under a client', arm: D.arm});
+let idx = 0, timer = null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stateBox(name, value, cls) { return '<div><b>' + name + '</b><span class="' + (cls||'') + '">' + value + '</span></div>'; }
+function show(i, animate) {
+  idx = i; const v = views[i];
+  if (location.hash !== '#' + v.key) history.replaceState(null, '', '#' + v.key);
+  [...$('nav').querySelectorAll('button[data-i]')].forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.i == i));
+  if (v.arm) {
+    $('title').textContent = 'aarch64 on QEMU virt: the driver is killed while a TPM client keeps working';
+    $('state').innerHTML = stateBox('board', 'QEMU virt, GIC interrupt 144') + stateBox('broker', 'tabrm, same process ID throughout');
+    render($('console'), v.arm, 0); $('testsec').hidden = true; $('right').hidden = true; $('cols').classList.add('one'); return;
+  }
+  const b = v.b, s = b.state;
+  $('title').textContent = 'Boot ' + b.n + ': ' + b.title;
+  $('state').innerHTML = stateBox('rollback floor in the TPM', s.floor) + stateBox('system image', s.mount, /refused/.test(s.mount) ? 'bad' : 'ok') +
+    stateBox('device credential', s.cred, /refused/.test(s.cred) ? 'bad' : (/released/.test(s.cred) ? 'ok' : '')) +
+    stateBox('verifier', s.verdict, s.verdict === 'TRUSTED' ? 'ok' : (/NOT/.test(s.verdict) ? 'bad' : ''));
+  const lines = b.console;
+  render($('console'), lines, animate && !reduce ? 1 : 0);
+  $('testsec').hidden = !b.tests.length; render($('tests'), b.tests, 0);
+  $('versec').hidden = !b.verifier.length; render($('verifier'), b.verifier, 0);
+  $('sshsec').hidden = !b.ssh.length; render($('ssh'), b.ssh, 0);
+  const empty = !b.verifier.length && !b.ssh.length;
+  $('right').hidden = empty; $('cols').classList.toggle('one', empty);
+  if (animate && !reduce) {
+    let k = 1; const spans = $('console').children;
+    const step = setInterval(() => { if (k >= spans.length) { clearInterval(step); return; } spans[k++].classList.remove('hid'); }, 180);
+  }
+}
+views.forEach((v, i) => {
+  const btn = document.createElement('button'); btn.textContent = v.label; btn.dataset.i = i;
+  btn.onclick = () => { stop(); show(i, true); }; $('nav').appendChild(btn);
+});
+const play = document.createElement('button'); play.className = 'play'; play.textContent = 'Play all';
+function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = 'Play all'; } }
+play.onclick = () => {
+  if (timer) { stop(); return; }
+  play.textContent = 'Stop'; show(0, true);
+  timer = setInterval(() => { if (idx + 1 >= views.length) { stop(); return; } show(idx + 1, true); }, 4500);
+};
+$('nav').appendChild(play);
+// The explainer: one command's path for each fault point, and the counted runs.
+const X = {client: 80, tcti: 300, drv: 540, tpm: 790};
+const CASE = [
+  {name: 'Between two commands', how: 'SIGKILL while no command is inside the driver',
+   steps: [['client', 'tcti', "a client's command"], ['tcti', 'drv', 'write() to the dead driver', 'x'],
+           ['drv', 'tcti', 'EBADF: the TPM never saw it', 'back'], ['tcti', 'drv', 'reopen, write() again'],
+           ['drv', 'tpm', 'run it', 'run'], ['tcti', 'client', 'response', 'back']],
+   note: 'tpm-sup has already started a new driver. EBADF means the connection belonged to a driver that died before this command, so the module reopens /dev/tpm0 and sends it again. Every command works, once.'},
+  {name: 'After taking a command, before the TPM sees it', how: 'tpm-tis -k 5: every 5th command',
+   steps: [['client', 'tcti', "a client's command"], ['tcti', 'drv', 'write()'], ['drv', 'drv', 'driver dies', 'x'],
+           ['drv', 'tcti', 'ESRCH: died during the command', 'back'], ['tcti', 'client', 'error, not resent', 'back']],
+   note: 'The module cannot tell whether the TPM ran a command the driver had taken, so it returns an error and reconnects for the next one. Here the TPM never ran it: the counter rises only for the commands that worked.'},
+  {name: 'Right after telling the TPM to run it', how: 'tpm-tis -K 5: every 5th command',
+   steps: [['client', 'tcti', "a client's command"], ['tcti', 'drv', 'write()'], ['drv', 'tpm', 'command, then tpmGo', 'run'],
+           ['drv', 'drv', 'driver dies', 'x'], ['drv', 'tcti', 'ESRCH: died during the command', 'back'],
+           ['tcti', 'client', 'error, not resent', 'back']],
+   note: 'The TPM ran the command, and the caller got an error. Sending it again would run it twice; the counter shows it ran once.'}];
+function svgEl(name, attrs, text) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text) e.textContent = text;
+  return e;
+}
+function drawCase(k) {
+  const c = CASE[k], svg = $('flow');
+  [...svg.querySelectorAll(':scope > :not(desc)')].forEach(e => e.remove());
+  $('flowdesc').textContent = c.name + ': ' + c.steps.map(s => s[2]).join(', then ') + '.';
+  const defs = svgEl('defs', {});
+  const mk = svgEl('marker', {id: 'ah', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'});
+  mk.appendChild(svgEl('path', {d: 'M0,0 L10,5 L0,10 z', fill: 'currentColor'}));
+  defs.appendChild(mk); svg.appendChild(defs);
+  [['client', 'tabrm'], ['tcti', 'libtcti_tis.so.1'], ['drv', 'tpm-tis at /dev/tpm0'], ['tpm', 'TPM']].forEach(([key, label]) => {
+    svg.appendChild(svgEl('text', {x: X[key], y: 22, 'text-anchor': 'middle', class: 'lbl'}, label));
+    svg.appendChild(svgEl('line', {x1: X[key], x2: X[key], y1: 32, y2: 240, class: 'lane'}));
+  });
+  c.steps.forEach((s, i) => {
+    const y = 58 + i * 34, a = X[s[0]], b = X[s[1]];
+    if (s[3] === 'x') {
+      const cx = b; svg.appendChild(svgEl('path', {d: `M${cx-9},${y-9} L${cx+9},${y+9} M${cx+9},${y-9} L${cx-9},${y+9}`, class: 'bad', 'stroke-width': 3}));
+      if (a !== b) svg.appendChild(svgEl('line', {x1: a, x2: b - 14, y1: y, y2: y, class: 'arr', 'marker-end': 'url(#ah)'}));
+      svg.appendChild(svgEl('text', {x: a !== b ? (a + b) / 2 : cx + 16, y: y - 7, 'text-anchor': a !== b ? 'middle' : 'start', class: 'msg'}, s[2]));
+      return;
+    }
+    svg.appendChild(svgEl('line', {x1: a, x2: b + (b > a ? -3 : 3), y1: y, y2: y, class: 'arr' + (s[3] === 'back' ? ' back' : ''), 'marker-end': 'url(#ah)'}));
+    svg.appendChild(svgEl('text', {x: (a + b) / 2, y: y - 7, 'text-anchor': 'middle', class: 'msg'}, s[2]));
+    if (s[3] === 'run') svg.appendChild(svgEl('text', {x: X.tpm + 12, y: y + 18, class: 'why'}, 'counter +1'));
+  });
+  const runs = D.once[k];
+  const sum = runs.reduce((t, r) => ({sent: t.sent + r.sent, ok: t.ok + r.ok, err: t.err + r.err, delta: t.delta + r.delta}), {sent: 0, ok: 0, err: 0, delta: 0});
+  $('exnote').textContent = c.how + '. ' + c.note;
+  $('exrows').innerHTML = runs.map(r => `<tr><td>${r.where}</td><td>${r.sent}</td><td>${r.ok}</td><td>${r.err}</td><td><span class="long">${r.from} → ${r.to} </span>(+${r.delta})</td></tr>`).join('') +
+    `<tr class="sum"><td>All runs</td><td>${sum.sent}</td><td>${sum.ok}</td><td>${sum.err}</td><td>+${sum.delta}</td></tr>`;
+  [...$('pick').children].forEach((btn, j) => btn.setAttribute('aria-pressed', j === k));
+}
+CASE.forEach((c, k) => {
+  const btn = document.createElement('button'); btn.innerHTML = '<b>' + c.how + '</b>' + c.name;
+  btn.onclick = () => drawCase(k); $('pick').appendChild(btn);
+});
+drawCase(2);
+// ?view=explain or ?view=boots shows one part alone (used for the gallery images).
+const only = new URLSearchParams(location.search).get('view');
+if (only === 'explain') $('boots').hidden = true;
+if (only === 'boots') $('ex').hidden = true;
+function fromHash() { return Math.max(0, views.findIndex(v => '#' + v.key === location.hash)); }
+addEventListener('hashchange', () => { stop(); show(fromHash(), false); });
+show(fromHash(), false);
+</script></body></html>

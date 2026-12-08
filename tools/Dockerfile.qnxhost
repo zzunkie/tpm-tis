@@ -1,0 +1,11 @@
+# x86_64 Linux container that runs the host tools of QNX SDP 8.0 for Linux.
+# Build it for x86_64 on any host:  docker build --platform linux/amd64 ...
+# The SDP itself is mounted from the host at /root/qnx800 and is never baked in.
+FROM --platform=linux/amd64 ubuntu:22.04
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        ca-certificates curl file cpio unzip xz-utils bzip2 make git python3 bash \
+        autoconf automake autoconf-archive libtool pkg-config gettext \
+        libgtk-3-0 libxtst6 libxi6 libnss3 libasound2 xvfb dbus-x11 \
+        openssh-client sudo \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /work

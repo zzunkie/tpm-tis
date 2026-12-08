@@ -1,0 +1,124 @@
+[=3h[=3h[=3hBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+UEFI boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+AT-CHECK begin
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+crw-------  1 root root 0,   1 2026-11-25 09:59 /dev/tpm0
+nr--r--r--  1 root root      0 2026-11-25 09:59 /dev/tpmrm0
+AT-CHECK getrandom
+b029d39dfe6f11922c0a2171c51ddf83
+AT-CHECK pcrread
+  sha256:
+    0 : 0x1DC5C72501E65FD8166213E3D9BE55B0ED30680F0D95AE2DD2B04038AC5AFA5E
+    1 : 0x4365E77B8F8AD427B7F48D7B2DE9021008D39C416FD2A9B0AA89BA5A8A5D4ECB
+    2 : 0x0C086A8BA21BF3CBEEE845770A92C2131A00E79A981B035CB65407E97F5A870C
+    3 : 0x3D458CFE55CC03EA1F443F1562BEEC8DF51C75E14A9FCF9A7234A13F198E7969
+    4 : 0xF5EBB739E79967A5AFFE0E2B2AB70831E10FFE15F201FB5E9A7711EAD078E679
+    5 : 0xCF01998377C0A451E1DBA3898BA8EA5F6AFA8F2F6DB9ED935C7FEB8F3B5BD12E
+    6 : 0x3D458CFE55CC03EA1F443F1562BEEC8DF51C75E14A9FCF9A7234A13F198E7969
+    7 : 0xB5710BF57D25623E4019027DA116821FA99F5C81E9E38B87671CC574F9281439
+mkdir: '/dev/shmem/at': Function not implemented
+AT-CHECK ek ok
+AT-CHECK ak ok
+AT-CHECK quote ok
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (1)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (2)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (3)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (4)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (5)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (6)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (7)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (8)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (9)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (10)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (11)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (12)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (13)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (14)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (15)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (16)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (17)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (18)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (19)
+Killed 
+tpm-tis: did_vid=0x00011014 rid=0x01 interface_id=0x00002100 locality=0
+tcti-tis: reconnected to /dev/tpm0 (20)
+AT-RESTART between-commands ok=20/20
+  sha256:
+    4 : 0xF5EBB739E79967A5AFFE0E2B2AB70831E10FFE15F201FB5E9A7711EAD078E679
+AT-CHECK after-restart pcrread ok
+AT-CHECK slog
+Nov 25 10:00:04.695                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:05.786                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:06.874                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:07.953                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:09.026                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:10.098                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:11.181                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:12.260                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:13.331                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:14.420                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:15.493                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:16.562                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:17.646                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:18.714                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+Nov 25 10:00:19.788                   tabrm.286739                 high      0  tabrm: dispatch_handler error (3, No such process) [resmgr.c(454)]
+AT-CHECK end
+To exit QEMU, type <ctrl>a x
+Process count:23
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
